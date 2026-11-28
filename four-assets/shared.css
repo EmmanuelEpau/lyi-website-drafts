@@ -41,3 +41,10 @@ img { height: auto; }
 main :is(p, li, dd, dt, td, th, figcaption, blockquote, h1, h2, h3, h4) { overflow-wrap: break-word; }
 main a { overflow-wrap: anywhere; }
 main :is(pre, code) { white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Review chrome must never hide the page: leave room for the Direction badge at the end of
+   every page, and make the closed badge small on phones. */
+body { padding-bottom: 64px; }
+@media (max-width: 640px) {
+  .review-switch { right: 8px; bottom: 8px; font-size: 13px; }
+  .review-switch:not([open]) summary { padding: .45rem .75rem; opacity: .92; }
+}
