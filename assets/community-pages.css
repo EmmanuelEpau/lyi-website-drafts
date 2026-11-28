@@ -1,0 +1,155 @@
+/* Reading order and photographic crops for the club and organisation pages. */
+.lyi-inner:has(.lyi-community-profile, .lyi-community-feature, .lyi-community-history) .lyi-title-band {
+  border-bottom: 0;
+  padding-bottom: .5rem;
+}
+
+.lyi-inner:has(.lyi-community-profile, .lyi-community-feature, .lyi-community-history) .lyi-title-band h1 {
+  max-inline-size: min(100% - 2 * var(--lyi-gutter), 75rem);
+  font-size: clamp(2.35rem, 4.75vw, 4rem);
+}
+
+.lyi-body:has(.lyi-community-profile, .lyi-community-feature, .lyi-community-history) {
+  max-inline-size: 75rem;
+  padding-top: clamp(1.15rem, 3vw, 2.6rem);
+}
+
+.lyi-community-spread, .lyi-community-history {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .78fr);
+  column-gap: clamp(2rem, 8vw, 8rem);
+  align-items: start;
+}
+
+.lyi-community-lead, .lyi-community-reading, .lyi-community-history > * {
+  min-width: 0;
+}
+
+.lyi-community-lead .lyi-intro,
+.lyi-community-history-index .lyi-intro {
+  max-inline-size: 26ch;
+  font-family: Lora, Georgia, serif;
+  font-size: clamp(1.38rem, 2.55vw, 2.15rem);
+  line-height: 1.34;
+  letter-spacing: -.026em;
+  color: var(--lyi-ink);
+}
+
+.lyi-community-place {
+  margin-block: 0 .75rem;
+  color: var(--lyi-muted);
+  font-size: .89rem;
+  font-weight: 650;
+}
+
+.lyi-community-reading,
+.lyi-community-milestone,
+.lyi-community-history .lyi-community-actions {
+  border-top: 1px solid var(--lyi-rule);
+  padding-top: 1rem;
+}
+
+.lyi-community-reading h2, .lyi-community-milestone h2 {
+  font-size: clamp(1.35rem, 2.2vw, 2.08rem);
+  margin-block: 0 .75rem;
+  max-inline-size: 24ch;
+}
+
+.lyi-community-reading > h2:not(:first-child) { margin-top: 1.6rem; }
+
+.lyi-community-reading li + li, .lyi-community-history-index li + li {
+  margin-block-start: .35rem;
+}
+
+.lyi-community-reading p, .lyi-community-history p {
+  color: var(--lyi-muted);
+}
+
+.lyi-community-profile .lyi-community-actions,
+.lyi-community-feature .lyi-community-actions {
+  padding-block: 1rem .4rem;
+  border-top: 1px solid var(--lyi-rule);
+  margin-block-start: clamp(2.1rem, 4.5vw, 4rem);
+}
+
+.lyi-community-profile .lyi-community-actions .wp-block-buttons,
+.lyi-community-history .lyi-community-actions .wp-block-buttons {
+  gap: .6rem 1.2rem;
+}
+
+.lyi-community-profile .lyi-community-actions .wp-block-button + .wp-block-button a,
+.lyi-community-history .lyi-community-actions .wp-block-button + .wp-block-button a {
+  background: transparent;
+  border: 1px solid var(--lyi-rule);
+  color: var(--lyi-ink);
+}
+
+.lyi-community-profile .lyi-community-actions .wp-block-button + .wp-block-button a:hover,
+.lyi-community-history .lyi-community-actions .wp-block-button + .wp-block-button a:hover {
+  background: var(--lyi-stone);
+}
+
+.lyi-community-history {
+  grid-template-columns: minmax(0, .76fr) minmax(0, 1fr);
+}
+
+.lyi-community-history > :is(.lyi-community-timeline, .lyi-community-actions) { margin-block-start: 0; }
+.lyi-community-history > .lyi-community-actions { grid-column: 2; margin-block-start: clamp(1.85rem, 4vw, 3.25rem); }
+.lyi-community-history-index .wp-block-list { margin-block: 1.5rem 0; list-style-position: outside; }
+.lyi-community-history .lyi-community-milestone + .lyi-community-milestone { margin-block-start: 1.8rem; }
+.lyi-community-milestone h2[id] { scroll-margin-top: 1.5rem; }
+.lyi-community-feature .lyi-community-lead .wp-block-image { margin-block-start: 1.4rem; }
+.lyi-community-feature .lyi-community-lead img { aspect-ratio: 1 / 1; object-position: 48% 57%; }
+
+.lyi-community-about .lyi-community-about-opening .wp-block-image img {
+  aspect-ratio: 8 / 5;
+  object-position: 50% 44%;
+}
+
+.lyi-community-about .lyi-page-secondary img { aspect-ratio: 3 / 2; object-position: 50% 50%; }
+.lyi-community-photo .lyi-club-essay-opening { align-items: center; }
+
+.lyi-body:has(.lyi-community-index) { padding-top: clamp(1.15rem, 2.9vw, 2.55rem); }
+.lyi-community-index .lyi-directory-head { gap: clamp(.7rem, 2vw, 1.25rem); }
+.lyi-community-index .lyi-directory-head > .lyi-intro {
+  max-inline-size: 45ch;
+  color: var(--lyi-ink);
+}
+.lyi-community-index .lyi-club-filter input { max-width: 36rem; }
+.lyi-community-index .lyi-directory-section {
+  display: grid;
+  grid-template-columns: minmax(0, .63fr) minmax(0, 1.4fr);
+  gap: .85rem clamp(1.5rem, 6vw, 6rem);
+  border-top: 1px solid var(--lyi-rule);
+  padding-top: clamp(1rem, 2.4vw, 2rem);
+}
+
+.lyi-community-index .lyi-directory-section h2 { max-inline-size: 15ch; }
+.lyi-community-index .lyi-directory-entries { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.5rem; }
+.lyi-community-index .lyi-directory-entries > article { padding-block: 0 .9rem; }
+.lyi-community-index .lyi-directory-entries > article:nth-child(n + 3) { padding-top: .85rem; }
+.lyi-community-index .lyi-directory-entries > article:nth-child(-n + 2) { border-top: 0; }
+.lyi-community-index .lyi-directory-entries h3 a {
+  min-height: 2.65rem;
+  line-height: 1.2;
+  text-underline-offset: .13em;
+}
+
+@media (max-width: 760px) {
+  .lyi-community-spread, .lyi-community-history, .lyi-community-index .lyi-directory-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.35rem;
+  }
+
+  .lyi-community-history > .lyi-community-actions { grid-column: 1; margin-block-start: 0; }
+  .lyi-community-index .lyi-directory-section h2 { margin-block-end: 0; }
+  .lyi-community-index .lyi-directory-jumps { row-gap: 0; }
+}
+
+@media (max-width: 510px) {
+  .lyi-community-index .lyi-directory-entries { grid-template-columns: minmax(0, 1fr); }
+  .lyi-community-index .lyi-directory-entries > article:nth-child(2) {
+    border-top: 1px solid var(--lyi-rule);
+    padding-top: .85rem;
+  }
+}

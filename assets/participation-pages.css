@@ -1,0 +1,121 @@
+/* Open editorial layouts for programmes, campaigns and participation. */
+.lyi-inner:has(.lyi-participation-page) > .lyi-title-band {
+  border-bottom: 0;
+  padding-block: clamp(2rem, 4vw, 4.1rem) .65rem;
+}
+.lyi-body:has(.lyi-participation-page) {
+  max-width: var(--lyi-wide);
+  padding-block: clamp(1rem, 2.8vw, 2.5rem) clamp(3rem, 7vw, 6.75rem);
+}
+.lyi-body:has(.lyi-participation-page) > .lyi-participation-page { max-width: none; }
+.lyi-participation-page > .wp-block-group + .wp-block-group {
+  margin-block-start: clamp(2.4rem, 5vw, 5rem);
+}
+.lyi-participation-copy > * + *, .lyi-participation-heading > * + * { margin-block-start: .9rem; }
+.lyi-participation-lead {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.25fr);
+  gap: clamp(1.3rem, 6vw, 6.5rem);
+  align-items: center;
+}
+.lyi-participation-copy > .lyi-intro, .lyi-participation-heading > .lyi-intro,
+.lyi-work-introduction > .lyi-participation-deck {
+  color: var(--lyi-ink);
+  font-family: Lora, Georgia, serif;
+  font-size: clamp(1.25rem, 2.5vw, 2.15rem);
+  line-height: 1.38;
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+.lyi-participation-lead .wp-block-image img {
+  max-height: none;
+  object-position: 50% 47%;
+  aspect-ratio: 3 / 2;
+}
+.lyi-participation-lead.lyi-image-portrait { grid-template-columns: minmax(0, 1fr) minmax(0, .78fr); }
+.lyi-image-portrait .wp-block-image { justify-self: end; width: min(100%, 28rem); }
+.lyi-image-portrait .wp-block-image img { aspect-ratio: 4 / 5; object-position: 48% 54%; }
+.lyi-work-introduction, .lyi-contact-layout, .lyi-faq-layout, .lyi-planting-steps {
+  display: grid;
+  grid-template-columns: minmax(0, .76fr) minmax(0, 1.24fr);
+  gap: clamp(1.35rem, 5.5vw, 5.5rem);
+}
+.lyi-work-introduction { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: end; }
+.lyi-work-introduction + .lyi-work-project { margin-block-start: clamp(1rem, 3.25vw, 3rem); }
+.lyi-work-page .lyi-work-project > .wp-block-image img { aspect-ratio: 3 / 2; object-position: 50% 55%; }
+.lyi-participation-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  align-items: center;
+  border-block-start: 1px solid var(--lyi-rule);
+}
+.lyi-participation-jumps > p { margin-block: 0; }
+.lyi-partner-index, .lyi-programme-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.2rem, 4vw, 4rem);
+}
+.lyi-partner-index .lyi-card { padding-block: 1.1rem .1rem; }
+.lyi-partner-index .lyi-card h2, .lyi-programme-column h3 {
+  font-size: clamp(1.45rem, 2.25vw, 2.05rem);
+  margin-block: 0 .6rem;
+}
+.lyi-participation-resources, .lyi-participation-closing, .lyi-programme-index,
+.lyi-participation-reading, .lyi-planting-steps {
+  border-block-start: 1px solid var(--lyi-rule);
+  padding-block-start: clamp(1.2rem, 2.8vw, 2.5rem);
+}
+.lyi-participation-resources ul, .lyi-participation-reading ul, .lyi-programme-column ul,
+.lyi-planting-steps ul, .lyi-contact-secondary ul { padding-inline-start: 1.25rem; }
+.lyi-participation-page li + li { margin-block-start: .35rem; }
+.lyi-participation-closing { padding-block-end: clamp(.6rem, 2vw, 1.8rem); }
+.lyi-programme-index h2 { margin-block-end: 1.2rem; }
+.lyi-programme-column { border-top: 1px solid var(--lyi-rule); padding-block: 1.2rem 0; }
+.lyi-programme-column p, .lyi-programme-column ul { margin-block: .75rem 0; }
+.lyi-programme-column .wp-block-buttons { margin-block-start: 1rem; }
+.lyi-participation-reading { max-width: var(--lyi-reading); }
+.lyi-participation-reading > * + * { margin-block-start: 1.1rem; }
+.lyi-participation-paths {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(1.1rem, 4vw, 4rem);
+}
+.lyi-action-list.lyi-participation-paths article + article { margin-block-start: 0; }
+.lyi-participation-paths article h2 { font-size: clamp(1.4rem, 2.45vw, 2.15rem); }
+.lyi-participation-paths ul { padding-inline-start: 1.2rem; margin-block-start: .8rem; }
+.lyi-contact-layout { align-items: start; }
+.lyi-contact-primary, .lyi-faq-intro { border-block-start: 1px solid var(--lyi-rule); padding-block-start: 1.15rem; }
+.lyi-contact-primary a { overflow-wrap: anywhere; }
+.lyi-contact-primary > p + p { margin-block-start: .75rem; }
+.lyi-contact-secondary .lyi-enquiry { padding-block-start: 1.15rem; }
+.lyi-contact-secondary h2:not(.lyi-enquiry h2) { margin-block: 1.25rem .5rem; }
+.lyi-faq-list .wp-block-details { padding-block: 1rem; }
+.lyi-faq-list .wp-block-details:last-child { border-bottom: 1px solid var(--lyi-rule); }
+.lyi-faq-list .wp-block-details summary {
+  font-family: Lora, Georgia, serif;
+  font-size: clamp(1.12rem, 2vw, 1.55rem);
+}
+.lyi-faq-list .wp-block-details p { margin: .5rem 0 0; }
+.lyi-planting-editorial .lyi-planting-feature {
+  width: min(100%, 70rem);
+  gap: clamp(1.5rem, 6vw, 6rem);
+}
+.lyi-planting-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lyi-planting-steps .wp-block-buttons { margin-block-start: 1rem; }
+
+@media (max-width: 760px) {
+  .lyi-participation-lead, .lyi-participation-lead.lyi-image-portrait, .lyi-work-introduction,
+  .lyi-contact-layout, .lyi-faq-layout, .lyi-planting-steps, .lyi-participation-paths,
+  .lyi-partner-index, .lyi-programme-columns {
+    grid-template-columns: 1fr;
+  }
+  .lyi-image-portrait .wp-block-image { justify-self: start; width: min(100%, 25rem); }
+  .lyi-inner:has(.lyi-participation-page) > .lyi-title-band { padding-block-start: 1.6rem; }
+}
+
+@media (max-width: 620px) {
+  .lyi-inner:has(.lyi-work-page) > .lyi-title-band { padding-block-start: 1.5rem; }
+  .lyi-work-page .lyi-work-introduction { gap: .8rem; }
+  .lyi-work-page .lyi-work-project > figure { grid-row: 1; }
+}

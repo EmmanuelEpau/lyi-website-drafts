@@ -1,0 +1,43 @@
+/* Shared by all four directions: reset, accessibility helpers, the review switcher,
+   the film player and the photo viewer. Each direction styles everything else. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; overflow-x: clip; }
+img, video, iframe { max-width: 100%; }
+img { height: auto; }
+[hidden] { display: none !important; }
+.skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 100; padding: .7rem 1rem; background: #111; color: #fff; text-decoration: none; }
+.skip-link:focus { top: 1rem; }
+:focus-visible { outline: 3px solid #2f6b2c; outline-offset: 2px; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Film player opened by four.js */
+.video-stage { position: relative; aspect-ratio: 16 / 9; width: 100%; background: #000; }
+.video-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-close { position: absolute; z-index: 2; top: .5rem; right: .5rem; padding: .45rem .8rem; border: 0; background: #fff; color: #111; font: inherit; font-size: .9rem; cursor: pointer; }
+
+/* Photo viewer opened by four.js */
+.photo-viewer { max-width: min(96vw, 1400px); max-height: 94vh; padding: 0; border: 0; background: #111; color: #f4efe6; }
+.photo-viewer::backdrop { background: rgb(0 0 0 / .82); }
+.photo-viewer img { display: block; max-width: 100%; max-height: 84vh; margin: 0 auto; object-fit: contain; }
+.photo-viewer p { margin: 0; padding: .7rem 1rem; font-size: .95rem; }
+.photo-viewer button { position: absolute; top: .5rem; right: .5rem; padding: .45rem .8rem; border: 0; background: #fff; color: #111; font: inherit; cursor: pointer; }
+.photo-enlarge { margin-top: .4rem; padding: .3rem .6rem; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; font-size: .85rem; cursor: pointer; }
+
+/* Review switcher (not part of any design) */
+.review-switch { position: fixed; z-index: 90; right: 12px; bottom: 12px; font: 14px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff; }
+.review-switch summary { list-style: none; cursor: pointer; padding: .55rem .9rem; border-radius: 999px; background: #161616; box-shadow: 0 2px 10px rgb(0 0 0 / .3); }
+.review-switch summary::-webkit-details-marker { display: none; }
+.review-switch[open] summary { border-radius: 0 0 10px 10px; }
+.review-switch nav { position: absolute; right: 0; bottom: 100%; width: min(19rem, calc(100vw - 24px)); padding: .7rem; border-radius: 10px 10px 0 10px; background: #161616; }
+.review-switch nav a { display: block; padding: .5rem .55rem; color: #fff; text-decoration: none; border-radius: 6px; }
+.review-switch nav a:hover, .review-switch nav a:focus-visible { background: #2c2c2c; }
+.review-switch nav a[aria-current] { background: #2f6b2c; }
+.review-switch nav small { display: block; opacity: .75; }
+.review-switch p { margin: .2rem .55rem .5rem; opacity: .75; }
+@media print { .review-switch { display: none; } }
+
+/* Long web addresses quoted in stories must wrap instead of pushing the page sideways on phones. */
+main :is(p, li, dd, dt, td, th, figcaption, blockquote, h1, h2, h3, h4) { overflow-wrap: break-word; }
+main a { overflow-wrap: anywhere; }
+main :is(pre, code) { white-space: pre-wrap; overflow-wrap: anywhere; }

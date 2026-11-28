@@ -1,0 +1,76 @@
+.lyi-photo-essay { scroll-margin-top: 1.5rem; }
+
+.lyi-photo-track {
+  position: relative;
+  margin-block: 0;
+}
+
+.lyi-photo-track > .lyi-photo-slide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(15rem, .85fr);
+  align-items: center;
+  gap: clamp(1.25rem, 5vw, 5rem);
+  padding-block: clamp(1.35rem, 3.5vw, 3rem);
+  border-top: 1px solid var(--lyi-rule);
+  margin-block: 0;
+}
+
+.lyi-photo-slide > figure { margin: 0; min-width: 0; }
+.lyi-photo-slide img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.lyi-photo-portrait > figure { width: min(100%, 26rem); justify-self: center; }
+.lyi-photo-portrait img { aspect-ratio: 4 / 5; object-position: 44% 55%; }
+.lyi-photo-detail > figure { width: min(100%, 31rem); }
+.lyi-photo-detail img { aspect-ratio: 1; object-position: 58% 50%; }
+.lyi-photo-copy { margin: 0; }
+.lyi-photo-copy h3 { font-size: clamp(1.8rem, 3.8vw, 3.45rem); text-wrap: balance; }
+.lyi-photo-copy > p { max-width: 39ch; margin-block-start: .85rem; }
+.lyi-photo-copy > .lyi-editorial-link + .lyi-editorial-link { margin-block-start: 0; }
+
+.is-photo-essay-enhanced .lyi-photo-track {
+  display: flex;
+  align-items: start;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: inline mandatory;
+  scrollbar-width: thin;
+}
+
+.is-photo-essay-enhanced .lyi-photo-track > .lyi-photo-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  border: 0;
+}
+
+.lyi-photo-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .4rem clamp(.35rem, 3vw, 2rem);
+  border-block: 1px solid var(--lyi-rule);
+  padding-block: .45rem;
+}
+
+.lyi-photo-controls button {
+  border: 0;
+  background: transparent;
+  color: var(--lyi-ink);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+  min-height: 2.75rem;
+  min-inline-size: 2.75rem;
+  padding: .35rem .55rem;
+  font: 650 .92rem Inter, system-ui, sans-serif;
+}
+.lyi-photo-controls button[aria-disabled="true"] { color: var(--lyi-muted); text-decoration: none; cursor: default; }
+.lyi-photo-controls .lyi-photo-position { margin: 0; font-size: .87rem; color: var(--lyi-muted); text-align: center; }
+
+@media (max-width: 790px) {
+  .lyi-photo-track > .lyi-photo-slide { grid-template-columns: minmax(0, 1fr); }
+  .lyi-photo-portrait > figure { justify-self: start; width: min(100%, 21rem); }
+  .lyi-photo-detail > figure { width: min(100%, 25rem); }
+  .lyi-photo-controls button { padding-inline: .15rem; }
+}

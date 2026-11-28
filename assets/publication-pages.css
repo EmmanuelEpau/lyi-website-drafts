@@ -1,0 +1,205 @@
+/* Media and publications use the same paper, type and rules as the site. */
+.lyi-inner:has(.lyi-publishing-layout) .lyi-title-band {
+  padding-block: clamp(1.65rem, 3.4vw, 3.1rem);
+}
+
+.lyi-body:has(.lyi-publishing-layout) {
+  max-width: var(--lyi-wide);
+  padding-block: clamp(1.5rem, 3.5vw, 3.25rem) clamp(3.5rem, 6vw, 6rem);
+}
+
+.lyi-publishing-layout > .lyi-intro {
+  margin-block-end: clamp(1.5rem, 4vw, 3rem);
+  max-width: 58ch;
+  color: var(--lyi-ink);
+}
+
+.lyi-publishing-layout h2 {
+  margin-block: 0 .8rem;
+  font-size: clamp(1.75rem, 3.6vw, 3.15rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.lyi-media-page .lyi-media-opening {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.2fr);
+  padding-block: 1rem;
+  border-block-start: 1px solid var(--lyi-rule);
+}
+
+.lyi-media-opening .lyi-page-feature-copy { max-width: 36rem; }
+
+.lyi-media-page .lyi-media-opening > .wp-block-image img {
+  aspect-ratio: 3 / 2;
+  object-position: 50% 50%;
+}
+
+.lyi-media-opening figcaption { margin-block-end: 0; }
+
+.lyi-publications-page .lyi-publication-feature {
+  gap: clamp(1.4rem, 6vw, 6rem);
+  padding-block: clamp(.6rem, 2.25vw, 2rem);
+  border-top: 1px solid var(--lyi-rule);
+}
+
+.lyi-publications-page .lyi-publication-feature > .wp-block-image {
+  width: min(100%, 19rem);
+}
+
+.lyi-publications-page .lyi-publication-feature > .wp-block-image img {
+  height: auto;
+  object-fit: contain;
+}
+
+.lyi-publications-page .lyi-issue-archive .lyi-issue-shelf {
+  gap: clamp(1.3rem, 3vw, 2.8rem);
+}
+
+.lyi-issue-shelf .lyi-card > .wp-block-image {
+  justify-items: start;
+  height: clamp(9rem, 20vw, 17rem);
+}
+
+.lyi-issue-shelf .lyi-card > .wp-block-image img {
+  width: auto;
+  max-width: 100%;
+  object-position: left center;
+}
+
+.lyi-issue-opening {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.35rem, 6vw, 6rem);
+  padding-block: clamp(.6rem, 2.25vw, 2rem);
+  border-block: 1px solid var(--lyi-rule);
+}
+
+.lyi-issue-opening > figure { width: min(100%, 21rem); margin: 0; justify-self: center; }
+
+.lyi-issue-opening > figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+
+.lyi-issue-spec .lyi-intro {
+  color: var(--lyi-ink);
+  font-family: Lora, Georgia, serif;
+  font-size: clamp(1.5rem, 3.1vw, 2.9rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.lyi-issue-spec > * + * { margin-block-start: .72rem; }
+.lyi-issue-spec .lyi-editorial-link + .lyi-editorial-link { margin-block-start: 0; }
+
+.lyi-issue-reading, .lyi-poetry-spread, .lyi-library-index, .lyi-film-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.75rem, 5vw, 5rem);
+}
+
+.lyi-issue-edition > :is(.lyi-issue-reading, .lyi-issue-nav) {
+  margin-block-start: clamp(1.7rem, 5vw, 4rem);
+}
+
+.lyi-issue-reading > section { margin-block-start: 0; }
+
+.lyi-issue-reading > section, .lyi-reading-section, .lyi-film {
+  padding-block-start: clamp(1rem, 2.5vw, 1.8rem);
+  border-block-start: 1px solid var(--lyi-rule);
+}
+
+.lyi-issue-reading h2:not(:first-child) { margin-block-start: 1.65rem; }
+.lyi-issue-reading p + ul, .lyi-reading-section p + ul { margin-block-start: .75rem; }
+
+.lyi-issue-contents ul, .lyi-poem-list ul, .lyi-library-index ul {
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.lyi-issue-contents li, .lyi-poem-list li, .lyi-library-index li {
+  border-block-start: 1px solid var(--lyi-rule);
+  padding: .7rem 0;
+}
+
+.lyi-issue-nav a { display: inline-block; padding-block: .35rem; font-weight: 650; }
+
+.lyi-recording-feature {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.2fr);
+  gap: .55rem clamp(1.3rem, 4vw, 4rem);
+  align-items: start;
+  padding-block: clamp(1rem, 2.5vw, 2rem);
+  border-block: 1px solid var(--lyi-rule);
+}
+
+.lyi-recording-feature h2 { grid-row: span 2; }
+.lyi-recordings .lyi-film-pair { margin-block-start: clamp(1.75rem, 5vw, 4rem); }
+
+.lyi-poetry-spread { grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); }
+
+.lyi-poem {
+  padding-block: clamp(1rem, 2.5vw, 2rem);
+  border-top: 1px solid var(--lyi-rule);
+}
+
+.lyi-poem > p { color: var(--lyi-muted); font-size: .9rem; }
+
+.lyi-poem .wp-block-verse {
+  margin-block-end: 0;
+  border-block-end: 0;
+  padding-block-end: 0;
+}
+
+.lyi-poem-list { padding-block-start: clamp(1rem, 3vw, 2rem); }
+
+.lyi-poem-list p { margin-block-start: 1rem; }
+
+@media (max-width: 760px) {
+  .lyi-media-page .lyi-media-opening, .lyi-recording-feature, .lyi-issue-reading, .lyi-poetry-spread,
+  .lyi-library-index, .lyi-film-pair { grid-template-columns: minmax(0, 1fr); }
+
+  .lyi-recording-feature h2 { grid-row: auto; }
+
+  .lyi-publications-page .lyi-publication-feature > .wp-block-image {
+    width: min(65%, 15rem);
+  }
+
+  .lyi-issue-opening { grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); gap: 1rem; }
+}
+
+@media (max-width: 420px) {
+  .lyi-inner:has(.lyi-issue-edition) .lyi-title-band { padding-block: .95rem; border-block-end: 0; }
+  .lyi-inner:has(.lyi-issue-edition) .lyi-title-band h1 { font-size: clamp(1.93rem, 7.6vw, 2.5rem); }
+  .lyi-body:has(.lyi-issue-edition) { padding-block-start: 0; }
+  .lyi-issue-edition .lyi-issue-opening { grid-template-columns: minmax(0, 1fr); gap: .55rem; padding-block: .8rem; }
+  .lyi-issue-edition .lyi-issue-opening > figure { width: min(34%, 8rem); justify-self: start; }
+  .lyi-issue-spec .lyi-intro { font-size: 1.3rem; }
+  .lyi-issue-spec > * + * { margin-block-start: .5rem; }
+}
+
+.lyi-issue-shelf .lyi-issue-topic { color: var(--lyi-ink); font-size: .94rem; line-height: 1.5; }
+
+.lyi-video-provider {
+  padding: .2rem .5rem;
+  color: var(--lyi-paper);
+  background: rgb(22 23 19 / .93);
+  font-size: .82rem;
+}
+
+@media (min-width: 761px) {
+  .lyi-film-pair { grid-template-rows: auto auto 1fr; row-gap: .85rem; }
+  .lyi-film-pair > .lyi-film {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    margin-block: 0;
+  }
+  .lyi-film > :is(h2, p, .lyi-video-player) { margin-block: 0; }
+}
