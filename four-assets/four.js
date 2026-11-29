@@ -285,37 +285,30 @@
   }
 
 
-  // Homepage first screen: short silent films over the photographs on wide screens. Phones, readers
-  // who ask for less motion and readers saving data keep the stills. One button pauses them all.
-  for (const screen of document.querySelectorAll('.fs')) {
-    const holders = screen.querySelectorAll('[data-loop]');
+  // Homepage first screen: a short silent film over the photograph on wide screens. Phones, readers
+  // who ask for less motion and readers saving data keep the still. A button pauses and restarts it.
+  for (const holder of document.querySelectorAll('[data-loop]')) {
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const saving = navigator.connection && navigator.connection.saveData;
-    if (!holders.length || calm || saving || !window.matchMedia('(min-width: 701px)').matches) continue;
-    const videos = [];
-    for (const holder of holders) {
-      const video = document.createElement('video');
-      video.muted = true; video.loop = true; video.playsInline = true; video.autoplay = true;
-      video.setAttribute('aria-hidden', 'true');
-      video.preload = 'auto';
-      video.poster = holder.dataset.poster;
-      video.src = holder.dataset.loop;
-      video.className = 'fs-film';
-      video.addEventListener('playing', () => holder.classList.add('is-playing'), { once: true });
-      holder.append(video);
-      videos.push(video);
-      video.play().catch(() => {});
-    }
+    if (calm || saving || !window.matchMedia('(min-width: 701px)').matches) continue;
+    const video = document.createElement('video');
+    video.muted = true; video.loop = true; video.playsInline = true; video.autoplay = true;
+    video.setAttribute('aria-hidden', 'true');
+    video.preload = 'auto';
+    video.poster = holder.dataset.poster;
+    video.src = holder.dataset.loop;
+    video.className = 'fs-film';
+    video.addEventListener('playing', () => holder.classList.add('is-playing'), { once: true });
+    holder.append(video);
     const toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.className = 'fs-pause';
-    toggle.textContent = videos.length > 1 ? 'Pause films' : 'Pause film';
+    toggle.textContent = 'Pause film';
     toggle.addEventListener('click', () => {
-      const paused = videos[0].paused;
-      for (const v of videos) { if (paused) v.play(); else v.pause(); }
-      toggle.textContent = (paused ? 'Pause ' : 'Play ') + (videos.length > 1 ? 'films' : 'film');
+      if (video.paused) { video.play(); toggle.textContent = 'Pause film'; } else { video.pause(); toggle.textContent = 'Play film'; }
     });
-    screen.append(toggle);
+    holder.closest('.fs').append(toggle);
+    video.play().catch(() => {});
   }
 
   // Site search over this direction's own search-index.json.

@@ -1,170 +1,109 @@
-/* The homepage first screens, one idea per draft:
-   finder (Club network): a map of the clubs over the Green Walk film, with the club search;
-   journal (Field journal): three dated field frames on paper, like a notebook;
-   split (Conservation campaigns): planting and aftercare, side by side;
-   cover (Laudato Voices): a magazine cover with masthead and cover lines.
-   Films are added by four.js on wide screens only; phones keep still photographs. */
+/* The homepage first screen in all four drafts: one photograph filling the screen (a short
+   silent film on wide screens), one line over it, the one-sentence description of LYI and
+   at most two actions. Each draft has its own variant: finder (Club network), dateline
+   (Field journal), poster (Conservation campaigns) and cover (Laudato Voices). */
 
 .fs {
-  --fs-top: 8rem;
-  --fs-dark: #0d0c1c;
+  --fs-top: 8rem;            /* height of the draft's header, so the first screen ends at the fold */
+  --fs-dark: #0d0c1c;        /* band under the photograph on phones */
   --fs-accent: #0b7c1f;
-  --fs-bright: #8fe39d;
   --fs-display: Georgia, serif;
   --fs-body: system-ui, sans-serif;
-  --fs-gut: clamp(16px, 4vw, 64px);
   position: relative; overflow: hidden; background: var(--fs-dark); color: #fff; font-family: var(--fs-body);
 }
 .fs *, .fs *::before, .fs *::after { box-sizing: border-box; }
-.fs h1 { margin: 0; color: inherit; text-wrap: balance; }
-.fs-shot { position: relative; overflow: hidden; }
-.fs-shot picture, .fs-shot img { display: block; width: 100%; height: 100%; }
-.fs-shot img { object-fit: cover; }
-.fs-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s ease; }
-.fs-shot.is-playing .fs-film { opacity: 1; }
-.fs-kicker { margin: 0 0 1rem; font-size: .8125rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; }
-.fs-def { margin: 1.1rem 0 0; max-width: 34em; font-size: clamp(1.05rem, 1.2vw, 1.2rem); line-height: 1.5; }
-.fs-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin: 1.6rem 0 0; }
+.fs-media { position: relative; }
+.fs-media picture, .fs-media img { display: block; width: 100%; height: 100%; }
+.fs-media img { object-fit: cover; }
+.fs-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s ease; }
+.fs-media.is-playing .fs-film { opacity: 1; }
+.fs h1 { margin: 0; color: #fff; font-family: var(--fs-display); text-wrap: balance; }
+.fs-kicker { margin: 0 0 1rem; font-size: .8125rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: rgb(255 255 255 / .88); }
+.fs-def { margin: 1.25rem 0 0; max-width: 36em; font-size: clamp(1.05rem, 1.25vw, 1.2rem); line-height: 1.55; color: rgb(255 255 255 / .92); }
+.fs-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.75rem; }
 .fs-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .7rem 1.4rem; border: 2px solid var(--fs-accent);
   background: var(--fs-accent); color: #fff; font-weight: 700; font-size: 1rem; text-decoration: none; }
 .fs-btn:hover { filter: brightness(1.12); }
-.fs-btn-ghost { background: transparent; border-color: rgb(255 255 255 / .85); }
-.fs-btn-ghost:hover { background: rgb(255 255 255 / .12); filter: none; }
-.fs-link { color: inherit; font-weight: 600; text-underline-offset: .2em; }
-.fs a:focus-visible, .fs button:focus-visible, .fs input:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-.fs-pause { position: absolute; z-index: 5; top: 1rem; right: var(--fs-gut); min-height: 40px; padding: .45rem .95rem; border: 1px solid rgb(255 255 255 / .6);
-  border-radius: 999px; background: rgb(0 0 0 / .5); color: #fff; font: 600 .875rem/1 var(--fs-body); cursor: pointer; }
-.fs-pause:hover { background: rgb(0 0 0 / .7); }
-.fs-in { position: relative; z-index: 2; padding: 1.75rem var(--fs-gut) 2.25rem; }
-.fs-bg { aspect-ratio: 1 / 1; max-height: 56svh; }
-.fs-bg img { object-position: 50% 40% !important; }
+.fs-btn-ghost { background: transparent; border-color: rgb(255 255 255 / .8); }
+.fs-btn-ghost:hover { background: rgb(255 255 255 / .1); filter: none; }
+.fs-link { color: #fff; font-weight: 600; text-underline-offset: .2em; }
+.fs a:focus-visible, .fs button:focus-visible, .fs input:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.fs-pause { position: absolute; z-index: 3; top: 1rem; right: var(--fs-gut, 1.25rem); min-height: 40px; padding: .45rem .95rem; border: 1px solid rgb(255 255 255 / .55);
+  border-radius: 999px; background: rgb(0 0 0 / .45); color: #fff; font: 600 .875rem/1 var(--fs-body); cursor: pointer; backdrop-filter: blur(4px); }
+.fs-pause:hover { background: rgb(0 0 0 / .65); }
+.fs-cap { display: none; }
+
+/* Phones: photograph first, words below on the draft's dark colour, never over faces. */
+.fs-in { position: relative; z-index: 2; padding: 1.75rem clamp(16px, 4vw, 64px) 2.25rem; }
+.fs-media { aspect-ratio: 1 / 1; max-height: 54svh; }
+.fs-media img { object-position: 50% 40% !important; }
+.fs h1 { font-size: clamp(2.2rem, 9vw, 3rem); line-height: 1.04; }
+
 @media (min-width: 701px) {
-  .fs { height: clamp(36rem, calc(100svh - var(--fs-top)), 60rem); }
-  .fs-bg { position: absolute; inset: 0; aspect-ratio: auto; max-height: none; }
-  .fs-bg img { object-position: 50% 50% !important; }
-  .fs-bg::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-  .fs-in { height: 100%; max-width: calc(1400px + 2 * var(--fs-gut)); margin-inline: auto; padding: 3rem var(--fs-gut); }
+  .fs { height: clamp(34rem, calc(100svh - var(--fs-top)), 64rem); --fs-gut: clamp(16px, 4vw, 64px); }
+  .fs-media { position: absolute; inset: 0; aspect-ratio: auto; max-height: none; }
+  .fs-media::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .fs-in { height: 100%; max-width: calc(1400px + 2 * var(--fs-gut)); margin-inline: auto; padding: 4rem var(--fs-gut) clamp(3rem, 6vh, 5rem);
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 3rem; }
+  .fs-copy { max-width: 46rem; }
 }
 
-/* ---------- Club network: the finder with the map ---------- */
-.fs-finder h1 { font-weight: 800; letter-spacing: -.025em; font-size: clamp(2.2rem, 8.5vw, 3rem); line-height: 1.02; }
-.fs-finder .fs-accent { color: var(--fs-bright); }
-.fs-find { margin-top: 1.5rem; max-width: 34rem; }
+/* Club network: the finder. Bold sans headline and the club search over the march. */
+.fs-finder h1 { font-family: var(--fs-body); font-weight: 800; letter-spacing: -.025em; }
+@media (min-width: 701px) {
+  .fs-finder h1 { font-size: clamp(2.8rem, 5vw, 4.9rem); line-height: 1.01; }
+  .fs-finder .fs-media::after { background: linear-gradient(90deg, rgb(9 4 64 / .88) 0%, rgb(9 4 64 / .6) 38%, rgb(9 4 64 / .05) 72%),
+    linear-gradient(to top, rgb(9 4 64 / .55), transparent 40%); }
+}
+.fs-find { margin-top: 1.75rem; max-width: 34rem; }
 .fs-find label { display: block; margin-bottom: .45rem; font-weight: 700; }
 .fs-find-row { display: flex; background: #fff; padding: 4px; }
 .fs-find input { flex: 1; min-width: 0; min-height: 48px; padding: .5rem .9rem; border: 0; font: inherit; font-size: 1.05rem; color: #1c1b17; }
-.fs-find input:focus-visible { outline-color: var(--fs-accent); }
 .fs-find button { min-height: 48px; padding: 0 1.3rem; border: 0; background: var(--fs-accent); color: #fff; font: 700 1rem var(--fs-body); cursor: pointer; }
 .fs-places { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 0; padding: 0; list-style: none; }
-.fs-places a { display: inline-flex; align-items: center; min-height: 40px; padding: .35rem .85rem; border: 1px solid rgb(255 255 255 / .6); border-radius: 999px;
-  color: #fff; text-decoration: none; font-size: .9375rem; background: rgb(0 0 0 / .3); }
-.fs-places a:hover { background: rgb(255 255 255 / .15); }
-.fs-map { margin: 2rem 0 0; }
-.fs-map svg { display: block; width: 100%; max-width: 26rem; height: auto; margin-inline: auto; overflow: visible; }
-.fs-land { fill: rgb(255 255 255 / .1); stroke: rgb(255 255 255 / .85); stroke-width: 2; stroke-linejoin: round; }
-.fs-dot { fill: rgb(143 227 157 / .35); stroke: var(--fs-bright); stroke-width: 2; transform-box: fill-box; transform-origin: center; }
-.fs-dot-core { fill: #fff; }
-.fs-map text { fill: #fff; font: 600 21px var(--fs-body); paint-order: stroke; stroke: rgb(9 4 64 / .75); stroke-width: 4px; }
-.fs-map tspan { fill: var(--fs-bright); font-weight: 800; }
-.fs-map figcaption { margin-top: .6rem; text-align: center; font-size: .875rem; color: rgb(255 255 255 / .85); }
-@media (prefers-reduced-motion: no-preference) {
-  .fs-dot { animation: fs-pulse 3.2s ease-in-out infinite; }
-  .fs-dot:nth-of-type(4n+2) { animation-delay: .8s; } .fs-dot:nth-of-type(4n+3) { animation-delay: 1.6s; } .fs-dot:nth-of-type(4n) { animation-delay: 2.4s; }
-}
-@keyframes fs-pulse { 0%, 100% { transform: scale(1); opacity: .95; } 50% { transform: scale(1.35); opacity: .55; } }
+.fs-places a { display: inline-flex; align-items: center; min-height: 40px; padding: .35rem .85rem; border: 1px solid rgb(255 255 255 / .55); border-radius: 999px;
+  color: #fff; text-decoration: none; font-size: .9375rem; background: rgb(0 0 0 / .25); }
+.fs-places a:hover { background: rgb(255 255 255 / .14); }
+
+/* Field journal: the dateline. A field report's date and place, a serif line, a thin frame. */
+.fs-dateline h1 { font-weight: 400; letter-spacing: -.01em; }
+.fs-dateline .fs-kicker { display: inline-flex; gap: .75rem; align-items: center; letter-spacing: .1em; }
+.fs-dateline .fs-kicker::before { content: ""; width: 2.5rem; height: 1px; background: currentColor; }
 @media (min-width: 701px) {
-  .fs-finder h1 { font-size: clamp(2.6rem, 4.4vw, 4.5rem); }
-  .fs-finder .fs-bg::after { background: linear-gradient(90deg, rgb(9 4 64 / .82) 0%, rgb(9 4 64 / .55) 30%, rgb(9 4 64 / 0) 52%),
-    radial-gradient(ellipse 38% 60% at 78% 52%, rgb(9 4 64 / .55), rgb(9 4 64 / 0) 100%); }
-  .fs-finder .fs-in { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: 3rem; }
-  .fs-map { margin: 0; }
-  .fs-map svg { max-width: none; max-height: min(66vh, 36rem); width: auto; }
+  .fs-dateline h1 { font-size: clamp(3rem, 5.8vw, 5.6rem); line-height: 1; }
+  .fs-dateline .fs-media::after { background: linear-gradient(90deg, rgb(14 13 10 / .8) 0%, rgb(14 13 10 / .5) 40%, rgb(14 13 10 / 0) 70%),
+    linear-gradient(to top, rgb(14 13 10 / .92) 0%, rgb(14 13 10 / .6) 40%, rgb(14 13 10 / .15) 75%); }
+  .fs-dateline::before { content: ""; position: absolute; inset: 1.25rem; z-index: 2; border: 1px solid rgb(255 255 255 / .35); pointer-events: none; }
+  .fs-dateline .fs-in { padding-bottom: clamp(3.5rem, 8vh, 6rem); }
 }
 
-/* ---------- Field journal: a notebook of three dated frames ---------- */
-.fs-journal { --fs-ink: #1d1b16; background: var(--paper, #fafaf8); color: var(--fs-ink); }
-.fs-journal .fs-in { display: grid; gap: 1.5rem; }
-.fs-journal h1 { font-family: var(--fs-display); font-weight: 400; font-size: clamp(2.3rem, 9vw, 3rem); line-height: 1.04; letter-spacing: -.01em; }
-.fs-journal .fs-kicker { display: inline-flex; gap: .75rem; align-items: center; color: #4f493d; }
-.fs-journal .fs-kicker::before { content: ""; width: 2.5rem; height: 1px; background: currentColor; }
-.fs-journal .fs-def { color: #3f3a30; }
-.fs-journal .fs-btn-ghost { color: var(--fs-ink); border-color: var(--fs-ink); }
-.fs-journal .fs-btn-ghost:hover { background: rgb(0 0 0 / .05); }
-.fs-panels { order: -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin: 0; padding: 0; list-style: none; }
-.fs-panel { display: flex; flex-direction: column; min-height: 0; }
-.fs-panel-media { aspect-ratio: 2 / 3; background: #e6e6e2; }
-.fs-panel-media img { width: 100%; height: 100%; object-fit: cover; }
-.fs-panel-cap { display: grid; gap: .1rem; padding-top: .6rem; color: var(--fs-ink); text-decoration: none; font-size: .8125rem; line-height: 1.35; }
-.fs-panel-cap time { font-family: var(--fs-display); font-size: 1rem; font-weight: 600; }
-.fs-panel-cap span { color: #4f493d; }
-.fs-panel-what { display: none; }
-.fs-panel-cap:hover time { text-decoration: underline; }
+/* Conservation campaigns: the poster. Very large heavy type, one line marked in green. */
+.fs-poster h1 { font-family: var(--fs-body); font-weight: 900; letter-spacing: -.02em; line-height: .95; }
+.fs-poster h1 .fs-mark { display: inline; padding: 0 .12em; background: var(--fs-accent); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 @media (min-width: 701px) {
-  .fs-journal { height: auto; min-height: clamp(36rem, calc(100svh - var(--fs-top)), 56rem); }
-  .fs-journal .fs-in { grid-template-columns: minmax(0, 1.25fr) minmax(0, 2.75fr); align-items: center; gap: clamp(2rem, 4vw, 4.5rem); padding-block: clamp(2rem, 4vh, 3.5rem); }
-  .fs-journal h1 { font-size: clamp(2.6rem, 3.9vw, 4.2rem); line-height: 1.02; }
-  .fs-panels { order: 0; gap: clamp(.75rem, 1.4vw, 1.5rem); align-items: start; }
-  .fs-panel:nth-child(2) { margin-top: clamp(1.5rem, 5vh, 3.5rem); }
-  .fs-panel:nth-child(3) { margin-top: clamp(.75rem, 2.5vh, 1.75rem); }
-  .fs-panel-media { aspect-ratio: auto; height: min(60vh, 34rem); }
-  .fs-panel-cap { padding-top: .85rem; font-size: .9375rem; border-top: 1px solid #1d1b16; margin-top: .85rem; }
-  .fs-panel-cap time { font-size: 1.2rem; }
-  .fs-panel-what { display: block; }
-  .fs-journal .fs-pause { color: #1d1b16; background: rgb(255 255 255 / .85); border-color: #1d1b16; top: .75rem; }
+  .fs-poster h1 { font-size: clamp(3.2rem, 6.2vw, 6.6rem); }
+  .fs-poster .fs-media::after { background: linear-gradient(90deg, rgb(8 35 18 / .9) 0%, rgb(8 35 18 / .55) 42%, rgb(8 35 18 / 0) 75%),
+    linear-gradient(to top, rgb(8 35 18 / .5), transparent 35%); }
+  .fs-poster .fs-copy { max-width: 68rem; }
 }
 
-/* ---------- Conservation campaigns: planting and aftercare, side by side ---------- */
-.fs-split { display: flex; flex-direction: column; background: #0e3b1e; }
-.fs-halves { display: grid; grid-template-columns: 1fr 1fr; }
-.fs-half { position: relative; aspect-ratio: 1 / 1; }
-.fs-half-media { position: absolute; inset: 0; }
-.fs-step { position: absolute; z-index: 2; top: .6rem; left: .8rem; font-size: 3.2rem; font-weight: 900; line-height: 1;
-  color: transparent; -webkit-text-stroke: 2px #fff; }
-.fs-split h1 { padding: 1.5rem var(--fs-gut) 0; font-weight: 900; letter-spacing: -.02em; line-height: .98; font-size: clamp(2.2rem, 9vw, 3rem); }
-.fs-split .fs-h1, .fs-split .fs-h2 { display: block; }
-.fs-mark { padding: 0 .12em; background: var(--fs-accent); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-.fs-bar { padding: 1rem var(--fs-gut) 2.25rem; }
-.fs-bar .fs-def { color: rgb(255 255 255 / .92); }
-@media (min-width: 701px) {
-  .fs-halves { flex: 1; min-height: 0; }
-  .fs-half { aspect-ratio: auto; }
-  .fs-half::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgb(8 35 18 / .78) 0%, rgb(8 35 18 / .25) 38%, rgb(8 35 18 / 0) 60%); pointer-events: none; }
-  .fs-half-2 { border-left: 4px solid #0e3b1e; }
-  .fs-step { top: 1.5rem; left: var(--fs-gut); font-size: clamp(4rem, 8vw, 8rem); }
-  .fs-split h1 { position: absolute; z-index: 3; left: 0; right: 0; bottom: 8.5rem; padding: 0; display: grid; grid-template-columns: 1fr 1fr;
-    font-size: clamp(2.6rem, 4.6vw, 5.2rem); pointer-events: none; }
-  .fs-split .fs-h1, .fs-split .fs-h2 { padding: 0 var(--fs-gut) 1.6rem; align-self: end; }
-  .fs-bar { display: flex; align-items: center; justify-content: space-between; gap: 2rem; height: 8.5rem; padding-block: 1rem; }
-  .fs-bar .fs-def { margin: 0; max-width: 48rem; }
-  .fs-bar .fs-actions { margin: 0; flex: none; }
-}
-
-/* ---------- Laudato Voices: a magazine cover ---------- */
-.fs-cover h1 { font-family: var(--fs-display); font-weight: 380; letter-spacing: -.015em; font-size: clamp(2.2rem, 9vw, 3rem); line-height: 1.02; }
-.fs-masthead { margin-bottom: 1.25rem; }
-.fs-mast { margin: 0; font-family: var(--fs-display); font-weight: 300; font-size: clamp(3.2rem, 15vw, 4.2rem); line-height: .88; letter-spacing: -.035em; }
-.fs-strap { margin: .6rem 0 0; padding-top: .6rem; border-top: 1px solid rgb(255 255 255 / .6); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem;
-  font-size: .75rem; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; }
-.fs-lines { margin: 1.75rem 0 0; padding: 0; list-style: none; }
-.fs-lines li { border-top: 1px solid rgb(255 255 255 / .4); }
-.fs-lines a { display: block; padding: .8rem 0; color: #fff; text-decoration: none; line-height: 1.4; }
+/* Laudato Voices: the cover. A magazine cover's headline and cover lines over the photograph. */
+.fs-cover h1 { font-weight: 380; letter-spacing: -.015em; }
+.fs-lines { margin: 2rem 0 0; padding: 0; list-style: none; }
+.fs-lines li { border-top: 1px solid rgb(255 255 255 / .35); }
+.fs-lines a { display: block; padding: .85rem 0; color: #fff; text-decoration: none; line-height: 1.4; }
 .fs-lines a:hover span { text-decoration: underline; }
 .fs-lines strong { display: block; font-family: var(--fs-display); font-size: 1.3rem; font-weight: 500; }
-.fs-lines span { font-size: .95rem; color: rgb(255 255 255 / .9); }
+.fs-lines span { font-size: .95rem; color: rgb(255 255 255 / .88); }
 @media (min-width: 701px) {
-  .fs-cover .fs-bg::after { background: linear-gradient(to bottom, rgb(21 19 47 / .7) 0%, rgb(21 19 47 / .15) 30%, rgb(21 19 47 / 0) 45%),
-    linear-gradient(to top, rgb(21 19 47 / .85) 0%, rgb(21 19 47 / .35) 35%, rgb(21 19 47 / 0) 58%); }
-  .fs-cover .fs-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem); grid-template-rows: auto 1fr; column-gap: 4rem; padding-top: 1.5rem; padding-bottom: clamp(2rem, 5vh, 3.5rem); }
-  .fs-masthead { grid-column: 1 / -1; margin: 0; }
-  .fs-mast { font-size: clamp(4.5rem, 11.2vw, 11.5rem); text-shadow: 0 2px 30px rgb(0 0 0 / .25); }
-  .fs-strap { font-size: .8125rem; max-width: calc(100% - 9rem); }
-  .fs-cover .fs-copy { align-self: end; max-width: 46rem; }
-  .fs-cover h1 { font-size: clamp(2.6rem, 4.4vw, 4.6rem); }
-  .fs-lines { align-self: end; margin: 0; }
+  .fs-cover h1 { font-size: clamp(3rem, 5.6vw, 5.4rem); line-height: 1; }
+  .fs-cover .fs-media::after { background: linear-gradient(90deg, rgb(21 19 47 / .88) 0%, rgb(21 19 47 / .45) 40%, rgb(21 19 47 / .15) 62%, rgb(21 19 47 / .8) 100%),
+    linear-gradient(to top, rgb(21 19 47 / .55), transparent 40%); }
+  .fs-lines { width: min(20rem, 28vw); margin: 0; flex: none; align-self: flex-end; }
 }
 
 /* The four drafts */
-html[data-direction="club-network"] .fs { --fs-top: 8.5rem; --fs-dark: #090440; --fs-display: var(--serif); --fs-body: var(--sans); }
-html[data-direction="field-journal"] .fs { --fs-top: 7.8rem; --fs-dark: #1f2a1b; --fs-display: var(--serif); --fs-body: var(--sans); }
-html[data-direction="campaigns"] .fs { --fs-top: 6.5rem; --fs-dark: #0e3b1e; --fs-display: var(--font); --fs-body: var(--font); }
-html[data-direction="voices"] .fs { --fs-top: 7rem; --fs-dark: #15132f; --fs-display: var(--serif); --fs-body: var(--sans); }
+html[data-direction="club-network"] .fs { --fs-top: 8.5rem; --fs-dark: #090440; --fs-accent: #0b7c1f; --fs-display: var(--serif); --fs-body: var(--sans); }
+html[data-direction="field-journal"] .fs { --fs-top: 7.8rem; --fs-dark: #1f2a1b; --fs-accent: #0b7c1f; --fs-display: var(--serif); --fs-body: var(--sans); }
+html[data-direction="campaigns"] .fs { --fs-top: 6.5rem; --fs-dark: #0e3b1e; --fs-accent: #0b7c1f; --fs-display: var(--font); --fs-body: var(--font); }
+html[data-direction="voices"] .fs { --fs-top: 7rem; --fs-dark: #15132f; --fs-accent: #0b7c1f; --fs-display: var(--serif); --fs-body: var(--sans); }
