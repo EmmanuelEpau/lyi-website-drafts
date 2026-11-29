@@ -230,6 +230,60 @@
     apply();
   }
 
+  // Story finder on the stories page: every story searchable by word, topic, kind and year.
+  // The list of stories (stories-index.json) loads only when a reader starts a search.
+  for (const finder of document.querySelectorAll('[data-story-finder]')) {
+    const form = finder.querySelector('form');
+    const status = finder.querySelector('.st-find-status');
+    const results = finder.querySelector('.st-find-results');
+    const more = finder.querySelector('.st-find-more');
+    const root = base.replace(/\/[^/]*$/, '');
+    const field = (name) => form.elements[name];
+    let index = null;
+    let matches = [];
+    let shown = 0;
+    const load = () => (index ? Promise.resolve(index)
+      : fetch(`${base}/stories-index.json`).then((r) => r.json()).then((d) => (index = d)));
+    const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const fold = (s) => String(s || '').toLowerCase().replace(/[‘’]/g, "'").normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const when = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    const row = (s) => `<li class="st-row">${s.i ? `<div class="st-row-media"><img src="${root}${s.i}" alt="" loading="lazy" decoding="async" width="400" height="300"></div>` : '<div class="st-row-media st-card-blank"></div>'}`
+      + `<div class="st-row-text"><p class="st-type">${esc(s.k)} · <time datetime="${s.d}">${when(s.d)}</time>${s.p ? ` · ${esc(s.p)}` : ''}</p>`
+      + `<h3><a href="${base}${s.u}">${esc(s.t)}<span class="st-arrow" aria-hidden="true">→</span></a></h3><p class="st-sum">${esc(s.s)}</p></div></li>`;
+    const showMore = () => {
+      const next = matches.slice(shown, shown + 24);
+      results.querySelector('ol').insertAdjacentHTML('beforeend', next.map(row).join(''));
+      shown += next.length;
+      more.innerHTML = shown < matches.length
+        ? `<button type="button" class="st-btn">Show more stories (${matches.length - shown} left)</button>` : '';
+      more.querySelector('button')?.addEventListener('click', showMore);
+    };
+    const run = () => load().then((all) => {
+      const words = fold(field('q').value).split(/\s+/).filter(Boolean);
+      const topic = field('topic').value;
+      const kind = field('kind').value;
+      const year = field('year').value;
+      matches = all.filter((s) => (!topic || s.c === topic) && (!kind || s.k === kind) && (!year || s.d.startsWith(year))
+        && words.every((w) => fold(`${s.t} ${s.x} ${s.c} ${s.p}`).includes(w)));
+      results.innerHTML = '<ol class="st-rows" role="list"></ol>';
+      shown = 0;
+      showMore();
+      status.textContent = matches.length
+        ? `Found ${matches.length} ${matches.length === 1 ? 'story' : 'stories'}.`
+        : 'No stories match. Try fewer words, or All topics.';
+      const params = new URLSearchParams();
+      for (const name of ['q', 'topic', 'kind', 'year']) if (field(name).value) params.set(name, field(name).value);
+      history.replaceState(null, '', `${location.pathname}${params.toString() ? `?${params}` : ''}#st-find-h`);
+    }).catch(() => { status.textContent = 'The story list could not load. Use the site search instead.'; });
+    form.addEventListener('submit', (event) => { event.preventDefault(); run(); });
+    for (const name of ['topic', 'kind', 'year']) field(name).addEventListener('change', run);
+    const given = new URLSearchParams(location.search);
+    if (['q', 'topic', 'kind', 'year'].some((n) => given.get(n))) {
+      for (const name of ['q', 'topic', 'kind', 'year']) if (given.get(name)) field(name).value = given.get(name);
+      run();
+    }
+  }
+
   // Site search over this direction's own search-index.json.
   const results = document.getElementById('search-results');
   if (!results) return;
