@@ -28,6 +28,18 @@
     }
   }
 
+  // The library list stays visible without scripting. Filtering only changes which records are shown.
+  const library = document.querySelector('[data-resource-library]');
+  const resourceType = library?.querySelector('#resource-type');
+  resourceType?.addEventListener('change', () => {
+    let visible = 0;
+    for (const entry of library.querySelectorAll('[data-doc-type]')) {
+      entry.hidden = resourceType.value !== '' && entry.dataset.docType !== resourceType.value;
+      if (!entry.hidden) visible += 1;
+    }
+    library.querySelector('[data-resource-status]').textContent = `${visible} documents shown`;
+  });
+
   // Review switcher: carry a search query across to the same page in another direction.
   if (location.search) {
     for (const link of document.querySelectorAll('.review-switch nav a[href$="/search/"]')) link.href += location.search;
