@@ -121,3 +121,24 @@ html[data-direction="campaigns"] .identity-opening { border-inline-start:6px sol
 html[data-direction="voices"] .identity-opening>div { max-width:50rem; margin-inline:auto; }
 html[data-direction="voices"] .identity-photo { max-width:74rem; }
 @media(max-width:600px) { .identity-timeline { grid-template-columns:minmax(0,1fr); } }
+
+/* Actions come before supporting photography on participation pages. */
+.participation-title,.participation-choices,.participation-action {
+  width:min(100%,var(--purpose-width)); margin-inline:auto; padding-inline:var(--purpose-pad);
+}
+.participation-title { padding-block:clamp(1.5rem,4vw,3rem) .75rem; }
+.participation-title :is(.lede,.cx-lede,.standfirst) { max-width:65ch; }
+.participation-choices { margin-block:1.25rem 2rem; }
+.participation-action { padding-block:1rem 1.6rem; }
+.purpose-choices {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 clamp(1rem,4vw,3rem);
+  list-style:none; padding:0;
+}
+.purpose-choices li { border-top:1px solid #d6d6d0; padding-block:.55rem .85rem; min-width:0; }
+.purpose-choices a { display:inline-flex; align-items:center; min-height:44px; font-weight:700; }
+.purpose-choices li p { margin:0; max-width:38ch; }
+html[data-direction="field-journal"] .purpose-choices { max-width:60rem; }
+html[data-direction="club-network"] .purpose-choices a { font-size:1.12rem; }
+html[data-direction="campaigns"] .participation-choices h2 { border-inline-start:4px solid #2c6540; padding-inline-start:.7rem; }
+html[data-direction="voices"] .participation-choices { max-width:73rem; }
+@media(max-width:660px) { .purpose-choices { grid-template-columns:minmax(0,1fr); } }
