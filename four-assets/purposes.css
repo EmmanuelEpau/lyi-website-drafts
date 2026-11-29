@@ -98,3 +98,26 @@ html[data-direction="voices"] .guide-plan { max-width:74rem; }
 @media(max-width:760px) {
   .guide-plan,.guide-map,html[data-direction="field-journal"] .guide-plan { grid-template-columns:minmax(0,1fr); }
 }
+
+/* An identity page leads with the mission and a short, sourced chronology. */
+.identity-opening,.identity-paths,.identity-photo,.identity-timeline {
+  width:min(100%,var(--purpose-width)); margin-inline:auto; padding-inline:var(--purpose-pad);
+}
+.identity-opening { padding-block:clamp(2rem,6vw,5rem) 1rem; }
+.identity-opening h1 { max-width:17ch; }
+.identity-opening :is(.lede,.cx-lede,.standfirst) { max-width:63ch; font-size:clamp(1.18rem,2vw,1.5rem); }
+.identity-opening :is(.cx-meta,.cx-status,.cx-head-press span) { color:var(--st-ink); }
+.identity-paths { display:flex; flex-wrap:wrap; align-items:center; gap:1rem 2rem; padding-block:1rem 2rem; }
+.purpose-jumps ul { list-style:none; display:flex; flex-wrap:wrap; padding:0; margin:0; gap:.4rem 1.25rem; }
+.purpose-jumps a { display:inline-flex; min-height:44px; align-items:center; }
+.identity-photo img { width:100%; max-height:28rem; object-fit:cover; }
+.identity-timeline { list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-block:2rem; }
+.identity-timeline li { border-top:2px solid #d6d6d0; padding-top:.8rem; }
+.identity-timeline time { font-size:clamp(1.45rem,3vw,2.25rem); font-weight:700; }
+.identity-timeline p { margin-top:.45rem; }
+html[data-direction="field-journal"] .identity-opening { border-bottom:1px solid #d6d6d0; }
+html[data-direction="club-network"] .identity-opening h1 { max-width:23ch; }
+html[data-direction="campaigns"] .identity-opening { border-inline-start:6px solid #255b36; }
+html[data-direction="voices"] .identity-opening>div { max-width:50rem; margin-inline:auto; }
+html[data-direction="voices"] .identity-photo { max-width:74rem; }
+@media(max-width:600px) { .identity-timeline { grid-template-columns:minmax(0,1fr); } }
