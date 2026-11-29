@@ -363,3 +363,48 @@ html[data-direction="voices"] .festival-editions { max-width:74rem; }
 @media(max-width:760px) {
   .invitation-spread .invitation-paths { display:block; }
 }
+
+/* The guide reads as a sequence with a clear starting point and a single last action. */
+.guide-front { margin-inline:auto; max-width:var(--purpose-width); padding-inline:var(--purpose-pad); }
+.guide-front .guide-opening,.guide-front .guide-map { padding-inline:0; width:100%; }
+.guide-front .guide-opening { padding-block:1.15rem .75rem; }
+.guide-front .guide-opening h1 { font-size:clamp(2.35rem,5.3vw,4.6rem); }
+.guide-front .guide-steps h2 { margin-block:.4rem .8rem; }
+.guide-front .guide-steps ol { padding-inline-start:0; counter-reset:guide; list-style:none; }
+.guide-front .guide-steps li { position:relative; counter-increment:guide; padding:1rem .5rem 1rem 4.2rem; min-height:4.5rem; }
+.guide-front .guide-steps li::before { content:counter(guide,decimal-leading-zero); position:absolute; left:.1rem; top:.65rem; font-size:2.15rem; font-weight:750; color:#234b35; line-height:1; }
+.guide-front .guide-photo { margin:0; align-self:start; }
+.guide-front .guide-photo img { width:100%; display:block; aspect-ratio:4/3; object-fit:cover; object-position:var(--fx,50%) var(--fy,50%); }
+.guide-front .guide-photo figcaption { font-size:.85rem; line-height:1.4; margin-top:.5rem; }
+.guide-field,.guide-network,.guide-checklist,.guide-editor { display:grid; gap:clamp(.8rem,3vw,2rem); align-items:start; }
+.guide-field .guide-steps { border-top:3px solid #456b53; }
+.guide-field .guide-photo { transform:rotate(-1deg); }
+.guide-network { background:#eaf0f6; padding:1rem; }
+.guide-network .guide-map { display:block; margin:0; }
+.guide-network .pk-map { background:#172c46; }
+.guide-network .guide-steps li::before { color:#183a5b; }
+.guide-front[data-opening="club-network"] > .guide-photo { width:min(100%,32rem); margin:1rem auto; }
+.guide-campaign { background:#eaf2e9; padding:clamp(.85rem,3vw,2rem); }
+.guide-front .guide-campaign .guide-opening { border:0; }
+.guide-checklist .guide-steps li { border-top:2px solid #426c4e; border-bottom:0; background:#fff; margin-bottom:.5rem; }
+.guide-checklist .guide-photo img { aspect-ratio:1; }
+.guide-editor { max-width:67rem; margin:auto; }
+.guide-editor .guide-opening { text-align:left; }
+.guide-editor .guide-steps { border-top:3px double #69796c; }
+.guide-editor .guide-steps li::before { color:#343a34; font-family:var(--st-display); font-size:2.8rem; }
+.guide-front > .guide-support { margin-top:1rem; }
+.guide-map-standalone { display:block; }
+@media(min-width:761px) {
+  .guide-field,.guide-network,.guide-checklist,.guide-editor { grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr); }
+  .guide-editor .guide-photo { grid-column:2; grid-row:1/3; }
+  .guide-editor .guide-steps { grid-column:1; }
+  .guide-editor .guide-photo img { aspect-ratio:4/5; }
+}
+@media(max-width:760px) {
+  .guide-front .guide-steps li { padding-inline-start:3.3rem; }
+  .guide-front .guide-steps li::before { font-size:1.8rem; }
+  .guide-editor .guide-photo img { aspect-ratio:2; }
+  .guide-front .guide-photo { max-width:32rem; }
+  .guide-field .guide-photo { transform:none; }
+  .guide-editor { gap:.6rem; }
+}
