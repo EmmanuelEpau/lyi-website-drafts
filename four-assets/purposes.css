@@ -157,3 +157,24 @@ html[data-direction="club-network"] .contact-routes-list { border-bottom:1px sol
 html[data-direction="campaigns"] .contact-title { border-inline-start:5px solid #2c6742; }
 html[data-direction="voices"] .contact-routes .purpose-choices { max-width:60rem; }
 @media(max-width:760px) { .contact-routes .purpose-choices { grid-template-columns:minmax(0,1fr); } }
+
+/* Campaigns put their purpose and an action before the reports. */
+.campaign-mast,.campaign-picture {
+  width:min(100%,var(--purpose-width)); margin-inline:auto; padding-inline:var(--purpose-pad);
+}
+.campaign-mast {
+  padding-block:clamp(1.5rem,4.2vw,3.5rem); display:grid; gap:1.3rem 3rem;
+  grid-template-columns:minmax(0,1.6fr) minmax(12rem,1fr);
+  border-bottom:1px solid #d6d6d0;
+}
+.campaign-aim h1 { max-width:18ch; }
+.campaign-aim :is(.lede,.cx-lede,.standfirst) { max-width:62ch; }
+.campaign-action { align-self:end; }
+.campaign-action .purpose-jumps { margin-top:.75rem; }
+.campaign-picture { margin-block:1.6rem; }
+.campaign-picture .pk-photo img { object-fit:cover; max-height:25rem; }
+html[data-direction="field-journal"] .campaign-mast { grid-template-columns:minmax(0,1fr); }
+html[data-direction="club-network"] .campaign-mast { border-block-start:4px solid #232759; }
+html[data-direction="campaigns"] .campaign-mast { border-inline-start:6px solid #255b36; background:#f2f6f2; }
+html[data-direction="voices"] .campaign-picture { max-width:71rem; }
+@media(max-width:760px) { .campaign-mast { grid-template-columns:minmax(0,1fr); } }
