@@ -76,7 +76,7 @@ html[data-direction="voices"] .pk-title { text-align:center; }
 .pk-club-hub .pk-map { margin-block:1rem 2rem; padding:1.25rem; }
 .pk-magazine { padding-block:clamp(1.5rem,3.6vw,3.2rem); }
 .pk-magazine > img, .pk-magazine > .phone-photo > img { max-height:29rem; width:auto; object-fit:contain; }
-.pk-issue-hub .pk-content>.lede,
+.pk-issue-hub .pk-content > :is(.lede,.standfirst,.cx-lede),
 .pk-prior-caption { max-width:66ch; margin-inline:var(--pk-gutter); }
 @media(max-width:760px){
   .pk-title h1 { font-size:clamp(2.25rem,9vw,3rem); }
