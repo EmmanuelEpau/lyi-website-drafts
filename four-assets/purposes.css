@@ -979,3 +979,13 @@ html[data-direction="campaigns"] .campaign-mast[data-opening="campaigns"] .campa
   .work-overview[data-opening="campaigns"] .work-programmes li:first-child { grid-column:span 2; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem; align-items:center; }
   .work-overview[data-opening="voices"] .work-programmes { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
+
+.profile-opening[data-opening="field-journal"] { border-block:2px solid #78877a; }
+.profile-opening[data-opening="campaigns"] { border-inline-start:5px solid #2f6946; background:#eaf2e9; }
+.profile-opening[data-opening="campaigns"] + .profile-picture { width:min(100%,var(--purpose-width)); margin:0 auto; padding-inline:var(--purpose-pad); }
+.profile-opening[data-opening="voices"] { max-width:72rem; }
+.profile-opening[data-opening="voices"] h1 { font-size:clamp(2.2rem,5.5vw,4.3rem); }
+.profile-opening[data-opening="voices"] .profile-contact { border-top:3px double #6d796e; }
+@media(min-width:761px) {
+  .profile-opening[data-opening="field-journal"] .profile-facts { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
