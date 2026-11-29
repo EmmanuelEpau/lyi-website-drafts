@@ -142,3 +142,18 @@ html[data-direction="club-network"] .purpose-choices a { font-size:1.12rem; }
 html[data-direction="campaigns"] .participation-choices h2 { border-inline-start:4px solid #2c6540; padding-inline-start:.7rem; }
 html[data-direction="voices"] .participation-choices { max-width:73rem; }
 @media(max-width:660px) { .purpose-choices { grid-template-columns:minmax(0,1fr); } }
+
+/* Keep contact routes close to the heading and the existing office details. */
+.contact-title,.contact-routes {
+  width:min(100%,var(--purpose-width)); margin-inline:auto; padding-inline:var(--purpose-pad);
+}
+.contact-title { padding-block:1.35rem .6rem; }
+.contact-title :is(.lede,.standfirst,.cx-lede) { max-width:63ch; }
+.contact-routes { margin-block:1rem 1.65rem; }
+.contact-routes h2 { font-size:clamp(1.25rem,2vw,1.6rem); }
+.contact-routes .purpose-choices { grid-template-columns:repeat(3,minmax(0,1fr)); }
+html[data-direction="field-journal"] .contact-routes { max-width:78rem; }
+html[data-direction="club-network"] .contact-routes-list { border-bottom:1px solid #d6d6d0; }
+html[data-direction="campaigns"] .contact-title { border-inline-start:5px solid #2c6742; }
+html[data-direction="voices"] .contact-routes .purpose-choices { max-width:60rem; }
+@media(max-width:760px) { .contact-routes .purpose-choices { grid-template-columns:minmax(0,1fr); } }
