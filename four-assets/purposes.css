@@ -1051,3 +1051,21 @@ html[data-direction="voices"] .utility-title { max-width:74rem; }
   .season-record[data-opening="voices"] .season-editions li { grid-template-columns:minmax(0,1fr) minmax(12rem,.55fr); }
   .season-record[data-opening="voices"] .season-editions li img { order:2; }
 }
+
+.campaign-record,.campaign-record-follow { width:min(100%,var(--purpose-width)); margin:0 auto 1.1rem; padding:0 var(--purpose-pad); }
+.campaign-record header { display:grid; gap:1rem; padding:1.35rem 0; border-block:2px solid #6b8073; }
+.campaign-record h1,.campaign-record p { margin:.25rem 0 .65rem; }
+.record-period { font-weight:700; }
+.record-dateline { font-size:.9rem; }
+.campaign-record-image { margin:0; min-width:0; }
+.campaign-record-image img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; }
+.campaign-record[data-opening="club-network"] header { background:#e7eff6; padding-inline:1.2rem; }
+.campaign-record[data-opening="campaigns"] header { background:#214531; padding-inline:1.2rem; color:white; }
+.campaign-record[data-opening="campaigns"] :is(h1,a) { color:inherit; }
+.campaign-record[data-opening="voices"] { max-width:69rem; }
+.campaign-record[data-opening="voices"] header { border-block:4px double #6b8073; }
+.campaign-record-follow { padding-block:1rem; border-top:1px solid #87998d; }
+@media (min-width:761px) {
+  .campaign-record header { grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; }
+  .campaign-record[data-opening="club-network"] .campaign-record-image { order:-1; }
+}
