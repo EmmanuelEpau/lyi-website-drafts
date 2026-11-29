@@ -28,10 +28,10 @@
 }
 .st *, .st *::before, .st *::after { box-sizing: border-box; }
 .st img { display: block; max-width: 100%; height: auto; }
-.st a { color: inherit; }
+.st:not(.pagekit) a { color: inherit; }
 .st :where(figure) { margin: 0; position: relative; }
-.st :is(h1, h2, h3, h4) { color: inherit; text-wrap: balance; line-height: 1.2; margin: 0; }
-.st :is(p, ul, ol, blockquote) { color: inherit; }
+.st:not(.pagekit) :is(h1, h2, h3, h4) { color: inherit; text-wrap: balance; line-height: 1.2; margin: 0; }
+.st:not(.pagekit) :is(p, ul, ol, blockquote) { color: inherit; }
 .st p { text-wrap: pretty; }
 
 .st-wrap { max-width: var(--st-max); margin-inline: auto; padding-inline: var(--st-gut); }

@@ -1,0 +1,64 @@
+/* Give the inner pages the story system's type, page measure and direction colours. */
+.pagekit {
+  --pk-gutter: clamp(1.25rem, 5vw, 5rem);
+  --pk-width: min(100%, 100rem);
+  background: #fafaf8;
+  font-size: clamp(1.0625rem, 1rem + .25vw, 1.125rem);
+}
+.pk-head { display:grid; grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr); align-items:center; gap:clamp(1.4rem,5vw,5rem); width:var(--pk-width); padding:clamp(2rem,5vw,5rem) var(--pk-gutter); margin-inline:auto; }
+.pk-title h1 { margin:.25em 0 0; font:var(--st-display-weight) clamp(2.6rem,5.7vw,6.2rem)/.98 var(--st-display); letter-spacing:-.035em; overflow-wrap:anywhere; }
+.pk-photo { min-width:0; margin:0; }
+.pk-photo img { width:100%; max-height:34rem; object-fit:contain; }
+.pk-cover img { width:min(100%,21rem); margin-inline:auto; }
+.pk-content { min-width:0; }
+.pk-content p { overflow-wrap:anywhere; }
+.pk-content .prose { font-size:inherit; line-height:1.65; max-width:66ch; }
+.pk-content :is(h1,h2,h3) { overflow-wrap:anywhere; }
+.pk-content header:empty { display:none; }
+.pk-content :is(.page-head,.cn-head,.fj-head,.cx-head,.lv-head) { min-height:0; }
+.pk-content :is(img,video,iframe) { max-width:100%; }
+.pk-next,.pk-map,.pk-split,.pk-magazine,.pk-notebook { width:var(--pk-width); margin:0 auto clamp(1.7rem,4vw,4rem); padding:clamp(1.7rem,4vw,4rem) var(--pk-gutter); }
+.pk-next { background:#f0f0ed; margin-bottom:0; border-top:1px solid #d6d6d0; }
+.pk-next h2,.pk-map h2,.pk-split h2,.pk-notebook h2 { font:var(--st-display-weight) clamp(1.9rem,4vw,3.6rem)/1.04 var(--st-display); margin:0 0 .65em; }
+.pk-next ul { display:flex; flex-wrap:wrap; gap:.3rem 1.7rem; padding:0; margin:0; list-style:none; }
+.pk-next a,.pk-map a,.pk-panel-cap { min-height:44px; display:inline-flex; align-items:center; }
+.pk-map,.pk-magazine { display:grid; grid-template-columns:1fr 1fr; gap:2rem; align-items:center; background:var(--st-dark); color:#fff; }
+.pk-map a,.pk-magazine a { color:#fff; }
+.pk-map .fs-map { --fs-body:var(--st-body); --fs-bright:#a7ffb9; margin:0; }
+.pk-map .fs-map svg { width:100%; max-width:26rem; height:auto; }
+.pk-map .fs-land { fill:#303c5d; stroke:#9ea9bc; }
+.pk-map .fs-dot { fill:#107b25; stroke:#f7fff6; }
+.pk-map .fs-dot-core { fill:#fff; }
+.pk-film.fs { height:auto; min-height:0; aspect-ratio:3/2; }
+.pk-film .fs-shot { width:100%; height:100%; }
+.pk-film .fs-pause { min-height:44px; right:.5rem; }
+.pk-split .fs-halves { gap:1rem; }
+.pk-half { min-width:0; }
+.pk-magazine .fs-lines { margin:1rem 0; }
+.pk-magazine>img { max-width:min(100%,23rem); margin-inline:auto; }
+.pk-action { display:inline-flex; align-items:center; min-height:44px; }
+.pk-notebook .fs-panels { order:initial; }
+.pk-notebook .fs-panel-media { aspect-ratio:4/3; height:auto; }
+.pk-notebook .fs-panel-media img { object-fit:contain; }
+.pk-notebook .fs-panel-cap { min-height:44px; }
+.pagekit :focus-visible { outline:3px solid #126222; outline-offset:3px; }
+.pk-map :focus-visible,.pk-magazine :focus-visible,.pk-film :focus-visible { outline-color:#fff; }
+html[data-direction="field-journal"] .pk-head { border-block-end:1px solid #d6d6d0; }
+html[data-direction="campaigns"] .pk-head { background:var(--st-dark); color:#fff; }
+html[data-direction="campaigns"] .pk-head a { color:#fff; }
+html[data-direction="voices"] .pk-title { text-align:center; }
+@media(max-width:760px){
+  .pk-head,.pk-map,.pk-magazine { grid-template-columns:minmax(0,1fr); }
+  .pk-photo img{max-height:22rem}
+  .pk-notebook .fs-panels { grid-template-columns:minmax(0,1fr); }
+  .pk-notebook .fs-panel-media { aspect-ratio:16/9; }
+}
+/* Keep the inner-page controls easy to touch without enlarging inline prose links. */
+@media(max-width:760px){
+  .pagekit :is(button,select,input:not([type="hidden"]),summary,.btn) { min-height:44px; }
+}
+.pk-next a { color:var(--st-accent); }
+.pk-notebook .fs-panel-cap { color:var(--st-ink); }
+.pk-magazine h1{font:var(--st-display-weight) clamp(3rem,7vw,6.4rem)/.96 var(--st-display);margin:0;}
+.pk-map figcaption{color:#f7fff6}
+.pk-map h2,.pk-magazine h1 { color:#fff; }
