@@ -15,16 +15,16 @@
 }
 
 :root {
-  --paper: #f3eee2;
-  --paper-2: #e9e2d2;
+  --paper: #FAFAF8;
+  --paper-2: #F0F0ED;
   --ink: #1b1c18;
   --ink-2: #4b4a42;
-  --rule: #cfc6b2;
+  --rule: #D6D6D0;
   --green: #0b7c1f;
   --green-ink: #0a6a1b;
   --deep: #0e3b1e;
   --navy: #090440;
-  --on-dark: #f3eee2;
+  --on-dark: #FAFAF8;
   --mint: #bfe0b4;
   --g: 16px;
   --max: 1400px;

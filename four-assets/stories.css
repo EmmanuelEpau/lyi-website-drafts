@@ -8,12 +8,12 @@
   --st-body: system-ui, -apple-system, "Segoe UI", sans-serif;
   --st-ink: #1c1b17;
   --st-muted: #55504a;
-  --st-paper: #fbf8f2;
-  --st-soft: #efe8da;
-  --st-rule: #d8cfbe;
+  --st-paper: #FAFAF8;
+  --st-soft: #F0F0ED;
+  --st-rule: #D9D9D4;
   --st-dark: #090440;
   --st-dark-2: #1d1673;
-  --st-on-dark: #f7f3ea;
+  --st-on-dark: #FAFAF8;
   --st-on-dark-2: #cfcbe0;
   --st-accent: #0b7c1f;
   --st-play: #0b7c1f;
@@ -372,15 +372,15 @@ a:hover > .st-arrow, a:focus-visible > .st-arrow { transform: translateX(4px); }
 .st-scenes .st-prose figcaption { font-size: .9rem; color: var(--st-muted); margin-top: .5rem; }
 .st-scenes .st-prose :is(h2, h3) { font-family: var(--st-display); font-weight: var(--st-display-weight); }
 
-.st-k-photo-essay { background: #0e0e12; color: #ecebe6; }
-.st-k-photo-essay .st-section .st-head h2, .st-k-photo-essay .st-section .st-head p { color: #ecebe6; }
+.st-k-photo-essay { background: #0e0e12; color: #EDEDEA; }
+.st-k-photo-essay .st-section .st-head h2, .st-k-photo-essay .st-section .st-head p { color: #EDEDEA; }
 .st-k-photo-essay .st-btn { color: #fff; border-color: rgb(255 255 255 / .5); }
 .st-k-photo-essay .st-btn:hover { border-color: #fff; }
 .st-k-photo-essay :focus-visible { outline-color: #fff; }
 .st-essay-head { position: relative; }
 .st-essay-cover img { width: 100%; height: min(78vh, 66vw); min-height: 15rem; object-fit: cover; }
 .st-essay-title { padding: 2rem var(--st-gut) 1rem; }
-.st-essay-title .st-meta { color: #c9c7bf; }
+.st-essay-title .st-meta { color: #C9C9C4; }
 .st-essay-title .st-btn { margin-top: 1.5rem; }
 @media (min-width: 900px) {
   .st-essay-cover img { height: 92vh; }
@@ -423,22 +423,22 @@ a:hover > .st-arrow, a:focus-visible > .st-arrow { transform: translateX(4px); }
 /* ---------------- The four drafts ---------------- */
 html[data-direction="club-network"] .st {
   --st-display: var(--serif); --st-display-weight: 560; --st-body: var(--sans);
-  --st-ink: #1c1b17; --st-muted: #555046; --st-paper: var(--paper, #f7f3ea); --st-soft: #efe8da; --st-rule: #d8cfbe;
+  --st-ink: #1c1b17; --st-muted: #555046; --st-paper: var(--paper, #FAFAF8); --st-soft: #F0F0ED; --st-rule: #D9D9D4;
   --st-dark: #090440; --st-dark-2: #1d1673; --st-accent: #075e16; --st-play: #0b7c1f;
 }
 html[data-direction="field-journal"] .st {
   --st-display: var(--serif); --st-display-weight: 500; --st-body: var(--sans);
-  --st-ink: #1d1b16; --st-muted: #4f493d; --st-paper: var(--paper, #f6f0e3); --st-soft: #ede4d0; --st-rule: #d3c7ae;
+  --st-ink: #1d1b16; --st-muted: #4f493d; --st-paper: var(--paper, #FAFAF8); --st-soft: #F0F0ED; --st-rule: #D9D9D4;
   --st-dark: #1f2a1b; --st-dark-2: #2f3d29; --st-on-dark-2: #d6dccd; --st-accent: #08621a; --st-play: #0b7c1f;
 }
 html[data-direction="campaigns"] .st {
   --st-display: var(--font); --st-display-weight: 800; --st-body: var(--font);
-  --st-ink: #1b1c18; --st-muted: #4b4a42; --st-paper: var(--paper, #f3eee2); --st-soft: #e9e2d2; --st-rule: #cfc6b2;
+  --st-ink: #1b1c18; --st-muted: #4b4a42; --st-paper: var(--paper, #FAFAF8); --st-soft: #F0F0ED; --st-rule: #D6D6D0;
   --st-dark: #0e3b1e; --st-dark-2: #17552c; --st-on-dark-2: #cfe5c8; --st-accent: #0a6a1b; --st-play: #0b7c1f;
 }
 html[data-direction="campaigns"] .st :is(.st-t1, .st-t2, .st-t3) { letter-spacing: -0.03em; line-height: .98; }
 html[data-direction="voices"] .st {
   --st-display: var(--serif); --st-display-weight: 420; --st-body: var(--sans);
-  --st-ink: #1c1a16; --st-muted: #4e473c; --st-paper: var(--paper, #f5efe4); --st-soft: #ece3d2; --st-rule: #d3c6ae;
+  --st-ink: #1c1a16; --st-muted: #4e473c; --st-paper: var(--paper, #FAFAF8); --st-soft: #F0F0ED; --st-rule: #D9D9D4;
   --st-dark: #15132f; --st-dark-2: #221f44; --st-on-dark-2: #cbc6d9; --st-accent: #08611a; --st-play: #0b7c1f;
 }
