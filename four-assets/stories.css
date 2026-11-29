@@ -372,11 +372,11 @@ a:hover > .st-arrow, a:focus-visible > .st-arrow { transform: translateX(4px); }
 .st-scenes .st-prose figcaption { font-size: .9rem; color: var(--st-muted); margin-top: .5rem; }
 .st-scenes .st-prose :is(h2, h3) { font-family: var(--st-display); font-weight: var(--st-display-weight); }
 
-.st-photo-essay { background: #0e0e12; color: #ecebe6; }
-.st-photo-essay .st-section .st-head h2, .st-photo-essay .st-section .st-head p { color: #ecebe6; }
-.st-photo-essay .st-btn { color: #fff; border-color: rgb(255 255 255 / .5); }
-.st-photo-essay .st-btn:hover { border-color: #fff; }
-.st-photo-essay :focus-visible { outline-color: #fff; }
+.st-k-photo-essay { background: #0e0e12; color: #ecebe6; }
+.st-k-photo-essay .st-section .st-head h2, .st-k-photo-essay .st-section .st-head p { color: #ecebe6; }
+.st-k-photo-essay .st-btn { color: #fff; border-color: rgb(255 255 255 / .5); }
+.st-k-photo-essay .st-btn:hover { border-color: #fff; }
+.st-k-photo-essay :focus-visible { outline-color: #fff; }
 .st-essay-head { position: relative; }
 .st-essay-cover img { width: 100%; height: min(78vh, 66vw); min-height: 15rem; object-fit: cover; }
 .st-essay-title { padding: 2rem var(--st-gut) 1rem; }
