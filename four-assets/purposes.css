@@ -1069,3 +1069,18 @@ html[data-direction="voices"] .utility-title { max-width:74rem; }
   .campaign-record header { grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; }
   .campaign-record[data-opening="club-network"] .campaign-record-image { order:-1; }
 }
+
+/* Partner directories open on the roster. Partner profiles open on the work together. */
+.partner-opening > .partner-title,.partner-opening > .partner-browse { width:min(100%,var(--purpose-width)); margin-inline:auto; padding-inline:var(--purpose-pad); }
+.partner-title { padding-block:1.75rem 1.15rem; border-bottom:1px solid #a1aea4; }
+.partner-title h1 { margin:.2rem 0 .6rem; }
+.partner-opening.profile .partner-title p { max-width:60ch; }
+.partner-opening.directory > [id="partnerships"],.partner-opening.directory > :is(.cn-more-orgs,.cn-dlist,section) { width:min(100%,var(--purpose-width)); margin-inline:auto; padding-inline:var(--purpose-pad); }
+.partner-opening[data-opening="field-journal"] .partner-title { border-block:2px solid #64796b; }
+.partner-opening[data-opening="club-network"] .partner-title { background:#e8eff6; border-top:2px solid #4c6477; }
+.partner-opening[data-opening="campaigns"] .partner-title { background:#183d29; color:#fff; }
+.partner-opening[data-opening="campaigns"] .partner-title :is(h1,a,.cx-status) { color:inherit; }
+.partner-opening[data-opening="voices"] .partner-title { max-width:72rem; text-align:center; border-block:4px double #6b8073; }
+.partner-browse { padding-block:.65rem 1rem; }
+.partner-contact { width:min(100%,var(--purpose-width)); margin-inline:auto; padding-inline:var(--purpose-pad); padding-block:1rem; border-top:1px solid #a1aea4; }
+.partner-contact > :last-child { margin-bottom:0; }
