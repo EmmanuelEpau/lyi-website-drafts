@@ -4,6 +4,30 @@
 (() => {
   const base = document.documentElement.dataset.base || '';
 
+  // On phones, fetch a photograph near the visible page instead of several screens ahead.
+  const phonePhotos = document.querySelectorAll('source[data-phone-srcset]');
+  if (phonePhotos.length) {
+    const load = (source) => {
+      source.srcset = source.dataset.phoneSrcset;
+    };
+    if ('IntersectionObserver' in window) {
+      const deferred = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          load(entry.target.parentElement.querySelector('source[data-phone-srcset]'));
+          deferred.unobserve(entry.target);
+        }
+      }, { rootMargin: '96px 0px' });
+      for (const source of phonePhotos) {
+        // Observe the sized image. The source element itself has no box on the page.
+        const image = source.parentElement.querySelector('img');
+        deferred.observe(image);
+      }
+    } else {
+      for (const source of phonePhotos) load(source);
+    }
+  }
+
   // Review switcher: carry a search query across to the same page in another direction.
   if (location.search) {
     for (const link of document.querySelectorAll('.review-switch nav a[href$="/search/"]')) link.href += location.search;

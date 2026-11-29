@@ -35,7 +35,7 @@
 .pk-split .fs-halves { gap:1rem; }
 .pk-half { min-width:0; }
 .pk-magazine .fs-lines { margin:1rem 0; }
-.pk-magazine>img { max-width:min(100%,23rem); margin-inline:auto; }
+.pk-magazine > img, .pk-magazine > .phone-photo > img { max-width:min(100%,23rem); margin-inline:auto; }
 .pk-action { display:inline-flex; align-items:center; min-height:44px; }
 .pk-notebook .fs-panels { order:initial; }
 .pk-notebook .fs-panel-media { aspect-ratio:4/3; height:auto; }
@@ -62,3 +62,43 @@ html[data-direction="voices"] .pk-title { text-align:center; }
 .pk-magazine h1{font:var(--st-display-weight) clamp(3rem,7vw,6.4rem)/.96 var(--st-display);margin:0;}
 .pk-map figcaption{color:#f7fff6}
 .pk-map h2,.pk-magazine h1 { color:#fff; }
+/* The opening holds the heading and its original introduction together. */
+.pk-head { padding-block:clamp(1.5rem,3.8vw,3.5rem); }
+.pk-head.pk-compact { grid-template-columns:minmax(0,1fr); }
+.pk-title { display:flex; flex-direction:column; gap:.65rem; min-width:0; }
+.pk-title h1 { font-size:clamp(2.5rem,4.8vw,5.2rem); overflow-wrap:break-word; hyphens:auto; }
+.pk-title :is(.crumbs,.cx-crumbs,.head-meta,.ph-meta,.label) { order:-1; }
+.pk-title :is(p,nav) { margin-block:0; }
+.pk-title :is(.lede,.cx-lede,.standfirst) { max-width:54ch; line-height:1.5; }
+.pk-title .head-meta:empty { display:none; }
+.pk-title .head-meta { margin:0; }
+.pk-club-hub .pk-head { padding-block:clamp(1.25rem,3vw,2.5rem); }
+.pk-club-hub .pk-photo img { max-height:18rem; }
+.pk-club-hub .pk-map { margin-block:1rem 2rem; padding:1.25rem; }
+.pk-magazine { padding-block:clamp(1.5rem,3.6vw,3.2rem); }
+.pk-magazine > img, .pk-magazine > .phone-photo > img { max-height:29rem; width:auto; object-fit:contain; }
+.pk-issue-hub .pk-content>.lede,
+.pk-prior-caption { max-width:66ch; margin-inline:var(--pk-gutter); }
+@media(max-width:760px){
+  .pk-title h1 { font-size:clamp(2.25rem,9vw,3rem); }
+  .pk-head { gap:1rem; }
+  .pk-club-hub .pk-photo img { max-height:12rem; }
+  .pk-magazine > img, .pk-magazine > .phone-photo { grid-row:1; }
+  .pk-magazine > img, .pk-magazine > .phone-photo > img { max-height:16rem; }
+}
+
+.pk-magazine > .phone-photo { display:block; margin-inline:auto; }
+
+html[data-direction="campaigns"] .pk-title :is(.cx-status,.cx-meta) { color:#fff; }
+.pk-club-hub .pk-map h2 { font-size:clamp(1.5rem,3vw,2.6rem); margin:0; }
+.pk-club-hub .pk-map { padding-block:1rem; }
+@media(max-width:760px){
+  .pk-club-hub .pk-map { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:.65rem; }
+  .pk-club-hub .pk-photo img { max-height:8rem; }
+  .pk-club-hub .pk-title { gap:.35rem; }
+}
+
+.pk-related-photos { margin:1rem var(--pk-gutter); }
+.pk-related-photos summary { display:list-item; cursor:pointer; padding:.75rem 0; }
+.pk-related-photos figure { max-width:min(100%,45rem); margin:1rem 0; }
+.pk-photo figcaption { margin:.5rem 0 0; font-size:.9rem; line-height:1.4; }

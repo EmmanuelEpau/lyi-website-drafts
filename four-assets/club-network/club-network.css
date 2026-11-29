@@ -244,7 +244,7 @@ body.serif .cn-prose { font-family: var(--serif); font-size: 1.125rem; line-heig
 .cn-prose section.source-addition { margin-top: 2rem; padding: 1rem 1.25rem; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; }
 .cn-prose img.inline-source-photo { width: 100%; height: auto; margin: 1.5rem 0 .25rem; background: var(--paper-2); }
 .cn-prose a:has(> img.inline-source-photo) { display: block; }
-.cn-prose p:has(> a > img.inline-source-photo), .cn-prose p:has(> img) { max-width: none; }
+.cn-prose p:has(> a > img.inline-source-photo),.cn-prose p:has(> a > picture.phone-photo > img.inline-source-photo), .cn-prose p:has(> img) { max-width: none; }
 .cn-prose figure.story-original-photo { margin-top: 0; }
 .photo-enlarge { font-family: var(--sans); border-radius: 4px; color: var(--navy); min-height: 32px; }
 
@@ -810,3 +810,5 @@ span.story-video { display: inline-block; margin: 0 .6rem .4rem 0; vertical-alig
 }
 
 @media (min-width: 1100px) and (max-width: 1299px) { .cn-nav { gap: .9rem; } .cn-nav > a, .cn-drop > summary { font-size: .9rem; } }
+
+.phone-photo { display:contents; }

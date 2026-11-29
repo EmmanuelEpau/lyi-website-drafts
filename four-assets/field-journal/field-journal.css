@@ -219,8 +219,8 @@ time, .log-when, .meta, .meta-date { font-variant-numeric: tabular-nums lining-n
   .prose figcaption::before, .print figcaption::before { content: ""; display: block; width: 2rem; margin-bottom: .55rem; border-top: 1px solid var(--ink); }
   .photo-enlarge { grid-row: 2; }
 }
-.prose p:has(> img), .prose p:has(> a > img) { grid-column: t-start / w-end; }
-.prose p > img, .prose p > a > img { display: block; width: 100%; max-width: min(100%, 48rem); height: auto; max-height: min(82vh, 40rem); object-fit: contain; object-position: left top; }
+.prose p:has(> img),.prose p:has(> picture.phone-photo > img), .prose p:has(> a > img) { grid-column: t-start / w-end; }
+.prose p > img,.prose p > picture.phone-photo > img, .prose p > a > img { display: block; width: 100%; max-width: min(100%, 48rem); height: auto; max-height: min(82vh, 40rem); object-fit: contain; object-position: left top; }
 
 /* Films: a framed play control with a written label */
 .story-video { display: inline-block; margin-right: .8rem; vertical-align: middle; }
@@ -301,9 +301,9 @@ figure.review-video .photo-enlarge { display: none; }
 @media (min-width: 1240px) {
   .with-rail > .prose, .with-rail > .hub-main { grid-column: m-start / t-end; }
   .with-rail > .prose :is(figure, .print) > :not(figcaption, .photo-enlarge),
-  .with-rail > .prose p:has(> img), .with-rail > .prose p:has(> a > img),
+  .with-rail > .prose p:has(> img),  .with-rail > .prose p:has(> picture.phone-photo > img), .with-rail > .prose p:has(> a > img), .with-rail > .prose p:has(> a > picture.phone-photo > img),
   .with-rail > .prose p:has(.video-stage) { grid-column: t; max-width: 100%; }
-  .with-rail > .prose p > img, .with-rail > .prose p > a > img { width: 100%; max-width: 100%; height: auto; max-height: 82vh; object-fit: contain; object-position: left top; background: transparent; }
+  .with-rail > .prose p > img,  .with-rail > .prose p > picture.phone-photo > img, .with-rail > .prose p > a > img { width: 100%; max-width: 100%; height: auto; max-height: 82vh; object-fit: contain; object-position: left top; background: transparent; }
   .rail { grid-column: w; grid-row: 1; align-self: start; width: 100%; max-width: 27rem; margin: .75rem 0 2rem; padding: .2rem 0 1rem 1.6rem; border-top: 0; border-left: 1px solid var(--rule); }
   .kind-story .rail { position: sticky; top: 1.25rem; max-height: calc(100vh - 2.5rem); overflow-y: auto; scrollbar-width: thin; }
 }
@@ -659,3 +659,5 @@ section.entry:has(> #contact) :focus-visible, section.entry.ask :focus-visible {
 }
 @media print { .top, .foot, .photo-enlarge, .rail { display: none; } body { background: #fff; } }
 @media (min-width: 1240px) { .with-rail .prose .results .table-wrap { grid-column: m-start / t-end; } }
+
+.phone-photo { display:contents; }

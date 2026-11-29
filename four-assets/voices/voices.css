@@ -192,7 +192,7 @@ main { display: block; }
 .prose hr { border: 0; border-top: 1px solid var(--rule); }
 .prose figure { margin: 2.2em auto; max-width: 64rem; }
 .prose figure img { width: 100%; height: auto; background: var(--paper-3); }
-.prose p:has(> a > img.inline-source-photo), .prose p:has(> img.inline-source-photo) { max-width: 64rem; margin-block: 2em; }
+.prose p:has(> a > img.inline-source-photo),.prose p:has(> a > picture.phone-photo > img.inline-source-photo), .prose p:has(> img.inline-source-photo) { max-width: 64rem; margin-block: 2em; }
 .prose img.inline-source-photo { width: 100%; height: auto; max-height: min(86vh, 920px); object-fit: contain; }
 .prose blockquote { padding-left: 1.1em; border-left: 3px solid var(--ink); font-size: 1.2em; line-height: 1.45; }
 .prose blockquote p + p { margin-top: .6em; }
@@ -1042,3 +1042,5 @@ section.source-addition { border-top: 1px solid var(--rule); padding-top: 1rem; 
 .source-media-links summary { gap: .55rem; }
 .source-media-links summary::before { content: "+"; display: inline-block; width: 1.1em; font-weight: 700; color: var(--ink, #1b1c18); }
 .source-media-links details[open] > summary::before { content: "\2212"; }
+
+.phone-photo { display:contents; }
