@@ -832,3 +832,32 @@ html[data-direction="campaigns"] .campaign-mast[data-opening="campaigns"] .campa
   .tree-photo img,.tree-head[data-opening="voices"] .tree-photo img { aspect-ratio:16/9; }
   .campaign-summary { grid-template-columns:1fr; }
 }
+
+.festival-front[data-opening="field-journal"] .festival-title { border-block:2px solid #78877a; }
+.festival-board { background:#eaf0f6; display:grid; gap:1rem; width:min(100%,var(--purpose-width)); margin:auto; }
+.festival-board .festival-editions ol { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.festival-banner { background:#eaf2e9; border-inline-start:5px solid #2d6743; }
+.festival-context { max-width:var(--purpose-width); margin:1.4rem auto; padding-inline:var(--purpose-pad); }
+.festival-reader { max-width:68rem; margin:auto; }
+.festival-reader .festival-title { text-align:center; }
+.festival-reader .festival-title :is(h1,p) { margin-inline:auto; }
+.festival-reader .festival-editions { border-top:3px double #78877a; }
+.festival-lead-image { margin:0; }
+.festival-lead-image img { display:block; width:100%; aspect-ratio:3/2; object-fit:cover; object-position:var(--fx,50%) var(--fy,50%); }
+.festival-lead-image figcaption { font-size:.85rem; margin-block:.45rem .65rem; }
+.festival-ledger,.festival-lead-split { width:min(100%,var(--purpose-width)); margin:auto; padding-inline:var(--purpose-pad); display:grid; gap:1rem 2rem; align-items:start; padding-block:1rem; }
+.festival-ledger .festival-editions,.festival-lead-split .festival-editions { padding-inline:0; }
+.festival-board > div { padding:1rem var(--purpose-pad); }
+.festival-board > div .festival-editions { padding-inline:0; }
+.festival-reader .festival-lead-image { max-width:44rem; margin:auto; padding-inline:var(--purpose-pad); }
+@media(min-width:761px) {
+  .festival-ledger { grid-template-columns:minmax(0,1.4fr) minmax(0,.66fr); }
+  .festival-lead-split { grid-template-columns:minmax(0,1fr) minmax(0,.88fr); }
+  .festival-lead-split .festival-lead-image img { aspect-ratio:2.1; }
+}
+.festival-board .festival-title { padding-inline:0; }
+.festival-board .festival-lead-image { margin-block:1rem; }
+@media(min-width:1050px) {
+  .festival-front .festival-editions ol { grid-template-columns:repeat(5,minmax(0,1fr)); }
+  .festival-front .festival-board .festival-editions ol { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
