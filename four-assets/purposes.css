@@ -697,3 +697,31 @@ html[data-direction="voices"] .issue-look { max-width:70rem; }
 @media(max-width:760px) {
   .issue-look-spreads ul { grid-template-columns:1fr; }
 }
+
+/* The issue index can be read by date or recognised by its cover. */
+.publication-catalogue .issue-index ol { display:grid; grid-template-columns:repeat(auto-fit,minmax(5rem,1fr)); align-items:start; }
+.publication-catalogue .issue-index li:has(img) a { align-items:start; }
+.publication-catalogue .issue-index .issue-date { font-size:.78rem; line-height:1.2; }
+.publication-catalogue[data-opening="voices"] .issue-index li:has(img) a { align-items:center; }
+.publication-library .issue-index a { min-height:44px; }
+@media(max-width:760px) {
+  .publication-library .publication-shelf .pk-magazine { margin-bottom:1rem; }
+  .publication-catalogue .issue-index ol { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+
+/* Keep the original download buttons easy to find after the sample pages. */
+.publication-downloads a {
+  background:#163e2b; color:#fff; font-weight:750; padding:.5rem .8rem; text-decoration:none;
+}
+.publication-downloads a:hover { text-decoration:underline; }
+@media(min-width:1100px) {
+  .publication-front:has(+ .issue-look) { margin-bottom:1rem; }
+  .publication-front:has(+ .issue-look) .publication-issue { padding-block:1rem; }
+  .publication-front:has(+ .issue-look) .pk-cover img { max-height:13rem; width:auto; }
+  .publication-front:has(+ .issue-look) .issue-context { margin-block:.55rem 0; }
+  .issue-look { padding-block:.65rem .75rem; margin-bottom:.6rem; }
+  .issue-look h2 { font-size:1.65rem; }
+  .issue-look p { margin-block:.15rem .5rem; }
+  .issue-look ul,.issue-look-spreads ul { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .issue-look img { max-height:7.25rem; width:auto; max-width:100%; }
+}
