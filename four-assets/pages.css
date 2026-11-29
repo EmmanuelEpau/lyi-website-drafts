@@ -73,7 +73,6 @@ html[data-direction="voices"] .pk-title { text-align:center; }
 .pk-title .head-meta:empty { display:none; }
 .pk-title .head-meta { margin:0; }
 .pk-club-hub .pk-head { padding-block:clamp(1.25rem,3vw,2.5rem); }
-.pk-club-hub .pk-photo img { max-height:18rem; }
 .pk-club-hub .pk-map { margin-block:1rem 2rem; padding:1.25rem; }
 .pk-magazine { padding-block:clamp(1.5rem,3.6vw,3.2rem); }
 .pk-magazine > img, .pk-magazine > .phone-photo > img { max-height:29rem; width:auto; object-fit:contain; }
@@ -102,3 +101,17 @@ html[data-direction="campaigns"] .pk-title :is(.cx-status,.cx-meta) { color:#fff
 .pk-related-photos summary { display:list-item; cursor:pointer; padding:.75rem 0; }
 .pk-related-photos figure { max-width:min(100%,45rem); margin:1rem 0; }
 .pk-photo figcaption { margin:.5rem 0 0; font-size:.9rem; line-height:1.4; }
+
+
+/* Group opening actions with the copy that explains them. */
+.pk-head-aside { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem 1rem; margin-block-start:.6rem; }
+.pk-head-aside > div { flex-basis:100%; min-width:0; }
+.pk-head-aside a { min-height:44px; display:inline-flex; align-items:center; }
+html[data-direction="campaigns"] .pk-head-aside .cx-btn { background:#fff; color:var(--st-dark); }
+html[data-direction="campaigns"] .pk-head-aside :is(h2,h3,.cx-head-label,.cx-press-list span) { color:inherit; }
+@media (min-width:761px) {
+  .pk-club-hub .pk-head { grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:stretch; }
+  .pk-club-hub .pk-title { justify-content:center; }
+  .pk-club-hub .pk-photo { position:relative; min-height:clamp(14rem,20vw,19rem); overflow:hidden; }
+  .pk-club-hub .pk-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 48%; }
+}

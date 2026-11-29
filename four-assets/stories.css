@@ -442,3 +442,20 @@ html[data-direction="voices"] .st {
   --st-ink: #1c1a16; --st-muted: #4e473c; --st-paper: var(--paper, #FAFAF8); --st-soft: #F0F0ED; --st-rule: #D9D9D4;
   --st-dark: #15132f; --st-dark-2: #221f44; --st-on-dark-2: #cbc6d9; --st-accent: #08611a; --st-play: #0b7c1f;
 }
+
+
+/* Print the story as reading material, with photographs and captions in order. */
+@media print {
+  body.kind-story > :not(main),
+  .kind-story .st-article :is(nav, .photo-enlarge, button, .st-film),
+  .kind-story .st-article ~ * { display:none !important; }
+  .kind-story .st-article { container-type:normal; }
+  .kind-story .st-article :is(.st-hero, .st-hero-text, .st-body, .st-body *) {
+    color:#111 !important; background:none !important; text-shadow:none !important;
+  }
+  .kind-story .st-article .st-hero-text { position:static; padding:0; }
+  .kind-story .st-article :is(.st-hero-media, .st-body) { width:auto; max-width:none; margin:0; }
+  .kind-story .st-article .st-body { font-size:11pt; line-height:1.5; margin-block-start:1rem; }
+  .kind-story .st-article figure { break-inside:avoid; }
+  .kind-story .st-article img { max-height:3in; object-fit:contain; }
+}

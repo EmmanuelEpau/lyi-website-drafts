@@ -270,7 +270,11 @@
       : fetch(`${base}/stories-index.json`).then((r) => r.json()).then((d) => (index = d)));
     const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const fold = (s) => String(s || '').toLowerCase().replace(/[‘’]/g, "'").normalize('NFD').replace(/[̀-ͯ]/g, '');
-    const when = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    const when = (iso) => {
+      const month = iso.length === 7;
+      return new Date(`${iso}${month ? '-01' : ''}T12:00:00`).toLocaleDateString('en-GB',
+        { ...(month ? {} : { day: 'numeric' }), month: 'short', year: 'numeric' });
+    };
     const row = (s) => `<li class="st-row">${s.i ? `<div class="st-row-media"><img src="${root}${s.i}" alt="" loading="lazy" decoding="async" width="400" height="300"></div>` : '<div class="st-row-media st-card-blank"></div>'}`
       + `<div class="st-row-text"><p class="st-type">${esc(s.k)} · <time datetime="${s.d}">${when(s.d)}</time>${s.p ? ` · ${esc(s.p)}` : ''}</p>`
       + `<h3><a href="${base}${s.u}">${esc(s.t)}<span class="st-arrow" aria-hidden="true">→</span></a></h3><p class="st-sum">${esc(s.s)}</p></div></li>`;

@@ -48,3 +48,12 @@ body { padding-bottom: 64px; }
   .review-switch { right: 8px; bottom: 8px; font-size: 13px; }
   .review-switch:not([open]) summary { padding: .45rem .75rem; opacity: .92; }
 }
+
+
+/* Give the homepage and story pages a clear way to continue. */
+.draft-onward { max-width:88rem; margin:2rem auto 0; padding:1.5rem clamp(1.25rem,5vw,5rem); border-top:1px solid #d6d6d0; }
+.draft-onward ul { display:flex; flex-wrap:wrap; gap:0 1.5rem; margin:.5rem 0 0; padding:0; list-style:none; }
+.draft-onward a { display:inline-flex; align-items:center; min-height:44px; }
+@media print {
+  .kind-story main > :not(.st-k-story) { display:none !important; }
+}
