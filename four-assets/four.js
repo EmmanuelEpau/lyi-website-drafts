@@ -56,7 +56,24 @@
 
   // Films: buttons with data-video load YouTube only when the visitor asks.
   let closeOpenPlayer = null;
-  document.adContent = 'Close video';
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && closeOpenPlayer) closeOpenPlayer();
+  });
+  for (const button of document.querySelectorAll('button[data-video]')) {
+    const id = button.dataset.video;
+    if (!/^[\w-]{11}$/.test(id)) continue;
+    button.addEventListener('click', () => {
+      closeOpenPlayer?.();
+      const stage = document.createElement('div');
+      const loading = document.createElement('p');
+      loading.className = 'video-loading';
+      loading.textContent = 'Loading the film from YouTube…';
+      const close = document.createElement('button');
+      const frame = document.createElement('iframe');
+      stage.className = 'video-stage';
+      close.type = 'button';
+      close.className = 'video-close';
+      close.textContent = 'Close video';
       frame.title = (button.getAttribute('aria-label') || 'YouTube video').replace(/^Play\s+/, '');
       frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&controls=1&playsinline=1&fs=1`;
       frame.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -203,7 +220,17 @@
       empty.hidden = shown > 0;
       if (!shown) {
         const line = document.createElement('p');
-        if (elsewhere) {
+        if (region?.value) {
+          line.textContent = `No club matches these filters in ${region.value}. `;
+          const clear = document.createElement('button');
+          clear.type = 'button';
+          clear.textContent = 'Clear region and type';
+          clear.addEventListener('click', () => {
+            region.value = '';
+            [...groups].find((button) => button.dataset.group === 'all')?.click();
+          });
+          line.append(clear);
+        } else if (elsewhere) {
           line.textContent = `No match among ${groupLabel(group)}. ${elsewhere} ${elsewhere === 1 ? 'club matches' : 'clubs match'} in other kinds. `;
           const all = document.createElement('button');
           all.type = 'button';
