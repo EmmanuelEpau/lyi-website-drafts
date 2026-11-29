@@ -946,3 +946,36 @@ html[data-direction="campaigns"] .campaign-mast[data-opening="campaigns"] .campa
   .identity-front .identity-timeline { grid-template-columns:repeat(3,minmax(0,1fr)); }
   .identity-facts ul { grid-template-columns:repeat(4,minmax(0,1fr)); }
 }
+
+.work-overview { width:min(100%,var(--purpose-width)); margin:auto; padding:0 var(--purpose-pad) 2rem; }
+.work-head { padding:1.3rem 0; border-bottom:2px solid #58705f; }
+.work-head h1,.work-head p,.work-entry-copy p { margin:.3rem 0 .6rem; }
+.work-programmes { display:grid; gap:1.2rem; padding:0; margin:1.2rem 0 0; list-style:none; }
+.work-programmes li { min-width:0; border-top:1px solid #a1aea4; padding-top:.75rem; }
+.work-photo { margin:0; min-width:0; }
+.work-photo img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; }
+.work-entry-copy h2 { margin:.15rem 0 .3rem; }
+.work-number { display:none; }
+.work-source { font-size:.89rem; }
+.work-context { border-top:1px solid #a1aea4; }
+.work-overview[data-opening="field-journal"] .work-programmes li { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); gap:1rem; align-items:start; }
+.work-overview[data-opening="field-journal"] .work-programmes li:nth-child(even) .work-photo { order:2; }
+.work-overview:is([data-opening="field-journal"],[data-opening="voices"]) .work-number { display:block; font-size:1.35rem; font-variant-numeric:tabular-nums; }
+.work-overview[data-opening="club-network"] .work-head { padding:1.15rem; background:#e7eff6; }
+.work-overview[data-opening="club-network"] .work-programmes li { padding:.75rem; background:#edf3f8; }
+.work-overview[data-opening="campaigns"] .work-head { background:#1e422c; color:#fff; padding:1.2rem; }
+.work-overview[data-opening="campaigns"] .work-head h1 { color:inherit; }
+.work-overview[data-opening="campaigns"] .work-programmes li:first-child { background:#e6efe7; padding:1rem; }
+.work-overview[data-opening="voices"] { max-width:66rem; }
+.work-overview[data-opening="voices"] .work-head { text-align:center; border-bottom-style:double; border-bottom-width:4px; }
+.work-overview[data-opening="voices"] .work-programmes li { display:grid; grid-template-columns:minmax(0,1fr) minmax(4rem,.43fr); gap:.85rem; }
+.work-overview[data-opening="voices"] .work-photo { order:2; }
+.work-overview[data-opening="voices"] .work-photo img { aspect-ratio:1; }
+.work-overview .work-programmes li:has(img[src*="magazine-thumbnails"]) img { object-fit:contain; background:#edf1ec; }
+@media (min-width:750px) {
+  .work-overview[data-opening="field-journal"] .work-programmes { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .work-overview[data-opening="club-network"] .work-programmes { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .work-overview[data-opening="campaigns"] .work-programmes { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .work-overview[data-opening="campaigns"] .work-programmes li:first-child { grid-column:span 2; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem; align-items:center; }
+  .work-overview[data-opening="voices"] .work-programmes { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
