@@ -74,3 +74,27 @@ html[data-direction="voices"] .directory-tools { max-width: 75rem; }
   html[data-direction="voices"] .profile-opening { grid-template-columns:minmax(0,1.65fr) minmax(13rem,.8fr); }
   html[data-direction="voices"] .profile-picture { grid-column:1; }
 }
+
+/* Start with the process and what a school or parish needs. */
+.guide-opening,.guide-plan,.guide-map,.guide-finish {
+  width:min(100%,var(--purpose-width)); margin-inline:auto; padding-inline:var(--purpose-pad);
+}
+.guide-opening { padding-block:clamp(1.3rem,4vw,3rem); border-bottom:1px solid #d6d6d0; }
+.guide-opening :is(.lede,.cx-lede,.standfirst) { max-width:61ch; }
+.guide-plan { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:clamp(1rem,5vw,4rem); padding-block:2rem; }
+.guide-steps ol { margin:0; padding-inline-start:2rem; }
+.guide-steps li { padding:.65rem 0 .65rem .45rem; border-bottom:1px solid #d6d6d0; }
+.guide-steps li::marker { font-weight:800; color:var(--st-accent); }
+.guide-support { padding:1.15rem; border-block:1px solid #d6d6d0; align-self:start; }
+.guide-map { display:grid; gap:1rem; grid-template-columns:repeat(2,minmax(0,1fr)); margin-block:1.5rem; }
+.guide-map .pk-map { margin:0; display:block; }
+.guide-map .purpose-secondary-photo { padding:0; }
+.guide-map .pk-map .fs-map svg { max-height:14rem; }
+.guide-finish { border-top:1px solid #d6d6d0; padding-block:1.6rem; }
+html[data-direction="field-journal"] .guide-plan { grid-template-columns:minmax(0,1.65fr) minmax(0,.8fr); }
+html[data-direction="club-network"] .guide-support { background:#eef2f7; }
+html[data-direction="campaigns"] .guide-opening { border-inline-start:5px solid #2b623e; }
+html[data-direction="voices"] .guide-plan { max-width:74rem; }
+@media(max-width:760px) {
+  .guide-plan,.guide-map,html[data-direction="field-journal"] .guide-plan { grid-template-columns:minmax(0,1fr); }
+}
