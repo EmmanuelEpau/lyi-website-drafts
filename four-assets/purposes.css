@@ -676,3 +676,24 @@ html[data-direction="voices"] .publication-lead { max-width:86rem; }
 @media(max-width:760px) {
   .event-lead > a { order:-1; }
 }
+
+/* Sample pages give a light way into the magazine before the PDF links. */
+.issue-look,.publication-downloads { width:min(100%,var(--purpose-width)); margin:0 auto 1.6rem; padding-inline:var(--purpose-pad); }
+.issue-look { border-block:1px solid #b8c0b7; padding-block:1rem 1.35rem; }
+.issue-look h2 { font-size:clamp(1.55rem,3vw,2.6rem); margin:0 0 .35rem; }
+.issue-look ul { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; list-style:none; padding:0; margin:0; }
+.issue-look a { display:flex; flex-direction:column; align-items:start; gap:.45rem; min-height:44px; }
+.issue-look img { display:block; width:100%; max-height:24rem; aspect-ratio:3/4; object-fit:contain; border:1px solid #a6b1a7; background:#eef1eb; }
+.publication-downloads { display:flex; flex-wrap:wrap; gap:.6rem 1rem; }
+.publication-downloads a { display:inline-flex; align-items:center; min-height:44px; }
+html[data-direction="club-network"] .issue-look { background:#eaf0f6; }
+html[data-direction="campaigns"] .issue-look { border-inline-start:5px solid #386547; }
+html[data-direction="voices"] .issue-look { max-width:70rem; }
+@media(max-width:760px) {
+  .issue-look ul { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; }
+}
+.issue-look-spreads ul { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.issue-look-spreads img { aspect-ratio:1.4; }
+@media(max-width:760px) {
+  .issue-look-spreads ul { grid-template-columns:1fr; }
+}
