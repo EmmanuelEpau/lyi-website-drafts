@@ -12,9 +12,19 @@
   const copyStatus = document.getElementById('contact-copy-status');
 
   // Campaign and club links can preselect a known topic without adding visitor data.
-  const requestedTopic = new URLSearchParams(location.search).get('topic');
+  const params = new URLSearchParams(location.search);
+  const requestedTopic = params.get('topic');
   if (Array.from(topic.options).some(option => option.value === requestedTopic)) {
     topic.value = requestedTopic;
+  }
+
+  // Use the published club name from the directory, never the URL text.
+  const club = params.get('club');
+  if (requestedTopic === 'club' && club && form.dataset.clubNames && !message.value) {
+    const names = JSON.parse(form.dataset.clubNames);
+    if (Object.prototype.hasOwnProperty.call(names, club)) {
+      message.value = `About: ${names[club]}\n\n`;
+    }
   }
 
   message.addEventListener('input', () => message.setCustomValidity(''));
