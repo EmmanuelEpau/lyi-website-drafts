@@ -46,3 +46,31 @@ html[data-direction="voices"] .directory-tools { max-width: 75rem; }
   html[data-direction="club-network"] .directory-tools { grid-template-columns: minmax(0,1fr); }
   .directory-tools .pk-map .fs-map svg { max-height: 10rem; }
 }
+
+/* A club profile gives visitors the place and a contact route before the reports. */
+.profile-opening {
+  width:min(100%,var(--purpose-width)); margin-inline:auto; padding:clamp(1.25rem,4vw,3rem) var(--purpose-pad);
+  display:grid; gap:1.4rem 2.75rem;
+}
+.profile-copy h1 { max-width:20ch; }
+.profile-copy :is(.lede,.standfirst,.cx-lede) { max-width:60ch; }
+.profile-contact { border-block:1px solid #d6d6d0; padding-block:1rem; align-self:start; }
+.profile-facts { margin:0 0 .8rem; display:grid; gap:.65rem; }
+.profile-facts dt { font-size:.875rem; font-weight:700; }
+.profile-facts dd { margin:0; }
+.profile-picture { min-width:0; }
+.profile-picture img { width:100%; max-height:28rem; object-fit:contain; object-position:left; }
+.purpose a.purpose-button {
+  display:inline-flex; min-height:44px; align-items:center; padding:.55rem .85rem;
+  background:#163e27; color:#fff; font-weight:700; text-decoration:none;
+}
+.purpose a.purpose-button:hover { text-decoration:underline; }
+@media(min-width:761px) {
+  .profile-opening { grid-template-columns:minmax(0,1fr) minmax(14rem,1fr); }
+  .profile-picture { grid-column:1 / -1; }
+  html[data-direction="club-network"] .profile-with-photo { grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); }
+  html[data-direction="club-network"] .profile-picture { grid-area:1 / 2 / 3 / 3; align-self:center; }
+  html[data-direction="campaigns"] .profile-contact { padding:1.4rem; border:0; background:#ecf2ec; }
+  html[data-direction="voices"] .profile-opening { grid-template-columns:minmax(0,1.65fr) minmax(13rem,.8fr); }
+  html[data-direction="voices"] .profile-picture { grid-column:1; }
+}
