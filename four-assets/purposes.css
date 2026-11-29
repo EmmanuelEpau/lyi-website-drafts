@@ -303,3 +303,63 @@ html[data-direction="voices"] .festival-editions { max-width:74rem; }
   .invitation-field .invitation-paths li { padding-block:.5rem 0; }
   .invitation-campaign aside { padding:.75rem; }
 }
+
+/* Audience choices are the featured content, with photographs from LYI’s work. */
+.invitation-opening .participation-title { padding-block:clamp(.9rem,3vw,2rem) .45rem; }
+.invitation-opening .participation-title h1 { margin-bottom:.2rem; }
+.invitation-opening .invitation-paths { list-style:none; padding:0; }
+.invitation-opening .invitation-paths img { display:block; width:100%; height:100%; object-fit:cover; object-position:var(--fx,50%) var(--fy,50%); }
+.invitation-opening .invitation-paths h3 { font-size:clamp(1.2rem,3vw,2.25rem); line-height:1.1; }
+.invitation-opening .invitation-number { display:block; font-size:.82rem; font-weight:750; letter-spacing:.06em; }
+.invitation-opening .invitation-paths p { margin:.5rem 0 0; }
+.invitation-opening .invitation-link { font-weight:750; }
+.invitation-opening figure { margin:0; }
+.invitation-opening .invitation-field-notes .invitation-paths { display:block; }
+.invitation-field-notes .invitation-paths li {
+  display:grid; grid-template-columns:minmax(7rem,.45fr) minmax(0,1fr); align-items:center; gap:1.25rem;
+  padding-block:.85rem; border-color:#888f87;
+}
+.invitation-field-notes .invitation-image { aspect-ratio:3/2; max-width:24rem; overflow:hidden; }
+.invitation-board .invitation-image { aspect-ratio:2.6; overflow:hidden; }
+.invitation-board .invitation-paths li { padding:0; }
+.invitation-board .invitation-choice { padding:.8rem 1rem; }
+.invitation-drive { display:grid; grid-template-columns:1.25fr 1fr; gap:1.25rem; align-items:center; background:#143d2b; color:#fff; padding:clamp(1rem,3vw,2rem); margin-top:1rem; }
+.invitation-drive :is(h1,h2,a) { color:#fff; }
+.invitation-drive a { display:inline-flex; align-items:center; min-height:44px; }
+.invitation-drive img { width:100%; height:auto; aspect-ratio:2.3; object-fit:cover; }
+.invitation-drive figcaption { color:#fff; margin-top:.35rem; font-size:.8rem; }
+.invitation-opening[data-opening="campaigns"] .invitation-paths { grid-template-columns:repeat(4,minmax(0,1fr)); gap:.75rem; }
+.invitation-opening[data-opening="campaigns"] .invitation-paths li { background:#eaf2e9; padding:1rem; border-top:4px solid #38694b; }
+.invitation-opening .invitation-spread { max-width:74rem; }
+.invitation-editor-photo img { width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; object-position:var(--fx,50%) var(--fy,50%); }
+.invitation-editor-photo figcaption { font-size:.82rem; line-height:1.35; margin-top:.45rem; }
+.invitation-spread .invitation-paths li { padding:.5rem 0 .35rem; }
+.invitation-spread .invitation-number { display:inline-block; border-block-end:2px solid #626d63; margin-bottom:.4rem; }
+.invitation-spread .invitation-paths h3 { font-weight:600; }
+@media(min-width:761px) {
+  .invitation-spread { display:grid; grid-template-columns:minmax(14rem,.85fr) minmax(0,1fr); column-gap:clamp(1.5rem,5vw,5rem); }
+  .invitation-spread .participation-title,.invitation-spread > p { grid-column:1/-1; }
+  .invitation-spread .invitation-editor-photo { grid-column:1; }
+  .invitation-spread .participation-choices { grid-column:2; margin-top:0; }
+}
+@media(max-width:760px) {
+  .invitation-opening .invitation-paths h3 { font-size:clamp(1.06rem,4.8vw,1.4rem); }
+  .invitation-opening .participation-title h1 { font-size:clamp(2.4rem,11vw,4rem); }
+  .invitation-field-notes .invitation-paths li { grid-template-columns:6rem minmax(0,1fr); gap:.75rem; padding-block:.6rem; }
+  .invitation-field-notes .invitation-image { aspect-ratio:4/5; }
+  .invitation-board .invitation-choice { padding:.55rem; }
+  .invitation-board .invitation-image { aspect-ratio:2.1; }
+  .invitation-opening[data-opening="campaigns"] .invitation-paths { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
+  .invitation-opening[data-opening="campaigns"] .invitation-paths li { padding:.65rem; }
+  .invitation-drive { grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:.65rem; padding:.75rem; }
+  .invitation-drive .participation-title h1 { font-size:clamp(1.8rem,7.5vw,2.4rem); }
+  .invitation-drive h2 { font-size:1.1rem; }
+  .invitation-drive img { aspect-ratio:3/4; }
+  .invitation-drive figcaption { display:none; }
+  .invitation-spread { display:flow-root; }
+  .invitation-spread .invitation-editor-photo { float:right; width:32%; margin:0 0 .45rem .65rem; }
+  .invitation-spread .invitation-editor-photo figcaption { display:none; }
+}
+@media(max-width:760px) {
+  .invitation-spread .invitation-paths { display:block; }
+}
