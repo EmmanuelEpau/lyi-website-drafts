@@ -264,6 +264,8 @@ span.story-video { display: inline-block; margin: 0 .6rem .4rem 0; vertical-alig
 
 /* ---------------- 5. The page's navy and green bands ---------------- */
 .cn-band-in { max-width: var(--wrap); margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.5rem) var(--gut); }
+.cn-home-planting { padding-block: .5rem; border-bottom: 1px solid var(--rule); }
+.cn-home-planting a { display: inline-flex; align-items: center; min-height: 44px; }
 .cn-band-navy, .cn-band-green, .cn-hero { color: var(--cream); }
 .cn-band-navy { background: var(--navy); }
 .cn-band-green { background: var(--green); }
