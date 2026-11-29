@@ -178,3 +178,20 @@ html[data-direction="club-network"] .campaign-mast { border-block-start:4px soli
 html[data-direction="campaigns"] .campaign-mast { border-inline-start:6px solid #255b36; background:#f2f6f2; }
 html[data-direction="voices"] .campaign-picture { max-width:71rem; }
 @media(max-width:760px) { .campaign-mast { grid-template-columns:minmax(0,1fr); } }
+
+/* Date and place make the annual festival editions distinguishable at a glance. */
+.festival-title,.festival-editions {
+  width:min(100%,var(--purpose-width)); margin-inline:auto; padding-inline:var(--purpose-pad);
+}
+.festival-title { padding-block:clamp(1.7rem,4vw,3.6rem) 1rem; }
+.festival-title :is(.lede,.cx-lede,.standfirst) { max-width:61ch; }
+.festival-editions { padding-block:1rem 1.8rem; border-block:1px solid #d6d6d0; }
+.festival-editions ol { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.8rem 1rem; margin:1rem 0 0; list-style:none; padding:0; }
+.festival-editions li { display:flex; flex-direction:column; gap:.45rem; border-top:2px solid #d6d6d0; padding:.7rem 0; }
+.festival-editions a { display:inline-flex; min-height:44px; align-items:center; }
+.festival-editions time { font-weight:700; }
+html[data-direction="field-journal"] .festival-editions li { border-top-style:dashed; }
+html[data-direction="club-network"] .festival-editions { background:#eff2f7; }
+html[data-direction="campaigns"] .festival-editions li { border-top-color:#285d39; }
+html[data-direction="voices"] .festival-editions { max-width:74rem; }
+@media(max-width:760px) { .festival-editions ol { grid-template-columns:repeat(2,minmax(0,1fr)); } }
