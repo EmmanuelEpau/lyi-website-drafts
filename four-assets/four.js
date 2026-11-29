@@ -4,6 +4,20 @@
 (() => {
   const base = document.documentElement.dataset.base || '';
 
+  // A question link should reveal its answer, including when opened from a bookmark.
+  const faqIndex = document.querySelector('.utility-index');
+  if (faqIndex) {
+    const questions = [...faqIndex.querySelectorAll('a[href^="#"]')];
+    const showAnswer = (hash) => {
+      if (!questions.some((link) => link.hash === hash)) return;
+      const answer = document.getElementById(hash.slice(1));
+      if (answer?.tagName === 'DETAILS') answer.open = true;
+    };
+    questions.forEach((link) => link.addEventListener('click', () => showAnswer(link.hash)));
+    window.addEventListener('hashchange', () => showAnswer(location.hash));
+    showAnswer(location.hash);
+  }
+
   // On phones, fetch a photograph near the visible page instead of several screens ahead.
   const phonePhotos = document.querySelectorAll('source[data-phone-srcset]');
   if (phonePhotos.length) {

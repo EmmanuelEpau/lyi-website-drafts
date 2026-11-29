@@ -989,3 +989,42 @@ html[data-direction="campaigns"] .campaign-mast[data-opening="campaigns"] .campa
 @media(min-width:761px) {
   .profile-opening[data-opening="field-journal"] .profile-facts { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
+
+/* Keep utility openings short so search, answers and recovery are visible. */
+.utility-title {
+  width:min(100%,var(--purpose-width)); margin-inline:auto;
+  padding:clamp(1.25rem,3.5vw,2.6rem) var(--purpose-pad) .8rem;
+}
+.utility-title :is(.lede,.cx-lede,.standfirst) { max-width:63ch; }
+.utility-title h1 { max-width:24ch; }
+.utility-title .purpose-choices { max-width:48rem; }
+.utility-policy-title { border-block-end:1px solid #d6d6d0; }
+.utility-search-title { padding-block-end:.4rem; }
+.utility-faq-title { padding-block-end:1.2rem; }
+.utility-reference-title { padding-block-start:1.25rem; }
+html[data-direction="field-journal"] .utility-title { max-width:78rem; }
+html[data-direction="club-network"] .utility-faq-title { border-block-end:1px solid #d6d6d0; }
+html[data-direction="campaigns"] .utility-title { border-inline-start:4px solid #285f39; }
+html[data-direction="voices"] .utility-title { max-width:74rem; }
+
+.utility-title[data-opening="field-journal"] { border-top:2px solid #677569; }
+.utility-desk { background:#eaf0f6; padding:clamp(.8rem,3vw,1.5rem); }
+.utility-title[data-opening="campaigns"] { border-inline-start:0; }
+.utility-marker { border-inline-start:5px solid #315d41; padding-inline-start:.9rem; }
+.utility-title[data-opening="voices"] { padding-block-start:clamp(1.5rem,4vw,3rem); }
+.utility-title[data-opening="voices"] h1 { font-size:clamp(2.2rem,5vw,4rem); }
+.utility-title[data-opening="voices"] .utility-intro { border-top:1px solid #9aa399; max-width:42rem; padding-top:.2rem; }
+
+.utility-title .utility-query { margin-block:.75rem 1.25rem; }
+.utility-query :is(input,button) { min-height:44px; }
+.utility-title .utility-query .search-form { margin:0; }
+.utility-title[data-opening="field-journal"] .utility-query { padding-block:.8rem; border-block:1px solid #78877a; }
+.utility-title[data-opening="club-network"] .utility-query { background:#eaf0f6; padding:1rem; }
+.utility-title[data-opening="campaigns"] .utility-query { background:#eaf2e9; border-inline-start:5px solid #315d41; padding:1rem; }
+.utility-title[data-opening="voices"] .utility-query { border-block:3px double #78877a; padding-block:1rem; margin-inline:auto; }
+.utility-index ul { padding:0; margin:0; list-style:none; display:flex; flex-wrap:wrap; gap:.4rem 1.25rem; }
+.utility-index a { min-height:44px; display:inline-flex; align-items:center; }
+@media(min-width:761px) {
+  .utility-title[data-opening="club-network"].utility-search-title { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:1rem 2rem; align-items:center; }
+  .utility-title[data-opening="voices"].utility-search-title { max-width:64rem; }
+}
