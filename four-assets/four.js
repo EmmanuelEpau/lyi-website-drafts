@@ -184,6 +184,7 @@
   // Club filter: a search box and group buttons over [data-club-card] items.
   for (const filter of document.querySelectorAll('[data-club-filter]')) {
     const input = filter.querySelector('input[type="search"]');
+    const region = filter.querySelector('#club-region');
     const groups = filter.querySelectorAll('button[data-group]');
     const scope = document.querySelector(filter.dataset.clubFilter || 'main');
     const cards = scope.querySelectorAll('[data-club-card]');
@@ -204,7 +205,8 @@
       let shown = 0;
       let elsewhere = 0;
       for (const card of cards) {
-        const textOk = !query || normalize(card.textContent).includes(query);
+        const textOk = (!query || normalize(card.textContent).includes(query))
+          && (!region?.value || card.dataset.clubRegion === region.value);
         const ok = (group === 'all' || card.dataset.group === group) && textOk;
         card.hidden = !ok;
         if (ok) shown += 1;
@@ -240,9 +242,17 @@
       // Keep the search in the address so the result can be shared or reloaded.
       const url = new URL(location.href);
       if (raw) url.searchParams.set('q', raw); else url.searchParams.delete('q');
+      if (region) {
+        if (region.value) url.searchParams.set('region', region.value); else url.searchParams.delete('region');
+      }
       history.replaceState(null, '', url);
     };
     input?.addEventListener('input', apply);
+    if (region) {
+      const selected = new URLSearchParams(location.search).get('region');
+      if ([...region.options].some((option) => option.value === selected)) region.value = selected;
+      region.addEventListener('change', apply);
+    }
     for (const button of groups) {
       button.addEventListener('click', () => {
         group = button.dataset.group;
