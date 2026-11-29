@@ -284,6 +284,33 @@
     }
   }
 
+
+  // Homepage first screen: a short silent film over the photograph on wide screens. Phones, readers
+  // who ask for less motion and readers saving data keep the still. A button pauses and restarts it.
+  for (const holder of document.querySelectorAll('[data-loop]')) {
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saving = navigator.connection && navigator.connection.saveData;
+    if (calm || saving || !window.matchMedia('(min-width: 701px)').matches) continue;
+    const video = document.createElement('video');
+    video.muted = true; video.loop = true; video.playsInline = true; video.autoplay = true;
+    video.setAttribute('aria-hidden', 'true');
+    video.preload = 'auto';
+    video.poster = holder.dataset.poster;
+    video.src = holder.dataset.loop;
+    video.className = 'fs-film';
+    video.addEventListener('playing', () => holder.classList.add('is-playing'), { once: true });
+    holder.append(video);
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'fs-pause';
+    toggle.textContent = 'Pause film';
+    toggle.addEventListener('click', () => {
+      if (video.paused) { video.play(); toggle.textContent = 'Pause film'; } else { video.pause(); toggle.textContent = 'Play film'; }
+    });
+    holder.closest('.fs').append(toggle);
+    video.play().catch(() => {});
+  }
+
   // Site search over this direction's own search-index.json.
   const results = document.getElementById('search-results');
   if (!results) return;

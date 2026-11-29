@@ -1,0 +1,109 @@
+/* The homepage first screen in all four drafts: one photograph filling the screen (a short
+   silent film on wide screens), one line over it, the one-sentence description of LYI and
+   at most two actions. Each draft has its own variant: finder (Club network), dateline
+   (Field journal), poster (Conservation campaigns) and cover (Laudato Voices). */
+
+.fs {
+  --fs-top: 8rem;            /* height of the draft's header, so the first screen ends at the fold */
+  --fs-dark: #0d0c1c;        /* band under the photograph on phones */
+  --fs-accent: #0b7c1f;
+  --fs-display: Georgia, serif;
+  --fs-body: system-ui, sans-serif;
+  position: relative; overflow: hidden; background: var(--fs-dark); color: #fff; font-family: var(--fs-body);
+}
+.fs *, .fs *::before, .fs *::after { box-sizing: border-box; }
+.fs-media { position: relative; }
+.fs-media picture, .fs-media img { display: block; width: 100%; height: 100%; }
+.fs-media img { object-fit: cover; }
+.fs-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s ease; }
+.fs-media.is-playing .fs-film { opacity: 1; }
+.fs h1 { margin: 0; color: #fff; font-family: var(--fs-display); text-wrap: balance; }
+.fs-kicker { margin: 0 0 1rem; font-size: .8125rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: rgb(255 255 255 / .88); }
+.fs-def { margin: 1.25rem 0 0; max-width: 36em; font-size: clamp(1.05rem, 1.25vw, 1.2rem); line-height: 1.55; color: rgb(255 255 255 / .92); }
+.fs-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.75rem; }
+.fs-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .7rem 1.4rem; border: 2px solid var(--fs-accent);
+  background: var(--fs-accent); color: #fff; font-weight: 700; font-size: 1rem; text-decoration: none; }
+.fs-btn:hover { filter: brightness(1.12); }
+.fs-btn-ghost { background: transparent; border-color: rgb(255 255 255 / .8); }
+.fs-btn-ghost:hover { background: rgb(255 255 255 / .1); filter: none; }
+.fs-link { color: #fff; font-weight: 600; text-underline-offset: .2em; }
+.fs a:focus-visible, .fs button:focus-visible, .fs input:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.fs-pause { position: absolute; z-index: 3; top: 1rem; right: var(--fs-gut, 1.25rem); min-height: 40px; padding: .45rem .95rem; border: 1px solid rgb(255 255 255 / .55);
+  border-radius: 999px; background: rgb(0 0 0 / .45); color: #fff; font: 600 .875rem/1 var(--fs-body); cursor: pointer; backdrop-filter: blur(4px); }
+.fs-pause:hover { background: rgb(0 0 0 / .65); }
+.fs-cap { display: none; }
+
+/* Phones: photograph first, words below on the draft's dark colour, never over faces. */
+.fs-in { position: relative; z-index: 2; padding: 1.75rem clamp(16px, 4vw, 64px) 2.25rem; }
+.fs-media { aspect-ratio: 1 / 1; max-height: 54svh; }
+.fs-media img { object-position: 50% 40% !important; }
+.fs h1 { font-size: clamp(2.2rem, 9vw, 3rem); line-height: 1.04; }
+
+@media (min-width: 701px) {
+  .fs { height: clamp(34rem, calc(100svh - var(--fs-top)), 64rem); --fs-gut: clamp(16px, 4vw, 64px); }
+  .fs-media { position: absolute; inset: 0; aspect-ratio: auto; max-height: none; }
+  .fs-media::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .fs-in { height: 100%; max-width: calc(1400px + 2 * var(--fs-gut)); margin-inline: auto; padding: 4rem var(--fs-gut) clamp(3rem, 6vh, 5rem);
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 3rem; }
+  .fs-copy { max-width: 46rem; }
+}
+
+/* Club network: the finder. Bold sans headline and the club search over the march. */
+.fs-finder h1 { font-family: var(--fs-body); font-weight: 800; letter-spacing: -.025em; }
+@media (min-width: 701px) {
+  .fs-finder h1 { font-size: clamp(2.8rem, 5vw, 4.9rem); line-height: 1.01; }
+  .fs-finder .fs-media::after { background: linear-gradient(90deg, rgb(9 4 64 / .88) 0%, rgb(9 4 64 / .6) 38%, rgb(9 4 64 / .05) 72%),
+    linear-gradient(to top, rgb(9 4 64 / .55), transparent 40%); }
+}
+.fs-find { margin-top: 1.75rem; max-width: 34rem; }
+.fs-find label { display: block; margin-bottom: .45rem; font-weight: 700; }
+.fs-find-row { display: flex; background: #fff; padding: 4px; }
+.fs-find input { flex: 1; min-width: 0; min-height: 48px; padding: .5rem .9rem; border: 0; font: inherit; font-size: 1.05rem; color: #1c1b17; }
+.fs-find button { min-height: 48px; padding: 0 1.3rem; border: 0; background: var(--fs-accent); color: #fff; font: 700 1rem var(--fs-body); cursor: pointer; }
+.fs-places { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.fs-places a { display: inline-flex; align-items: center; min-height: 40px; padding: .35rem .85rem; border: 1px solid rgb(255 255 255 / .55); border-radius: 999px;
+  color: #fff; text-decoration: none; font-size: .9375rem; background: rgb(0 0 0 / .25); }
+.fs-places a:hover { background: rgb(255 255 255 / .14); }
+
+/* Field journal: the dateline. A field report's date and place, a serif line, a thin frame. */
+.fs-dateline h1 { font-weight: 400; letter-spacing: -.01em; }
+.fs-dateline .fs-kicker { display: inline-flex; gap: .75rem; align-items: center; letter-spacing: .1em; }
+.fs-dateline .fs-kicker::before { content: ""; width: 2.5rem; height: 1px; background: currentColor; }
+@media (min-width: 701px) {
+  .fs-dateline h1 { font-size: clamp(3rem, 5.8vw, 5.6rem); line-height: 1; }
+  .fs-dateline .fs-media::after { background: linear-gradient(90deg, rgb(14 13 10 / .8) 0%, rgb(14 13 10 / .5) 40%, rgb(14 13 10 / 0) 70%),
+    linear-gradient(to top, rgb(14 13 10 / .92) 0%, rgb(14 13 10 / .6) 40%, rgb(14 13 10 / .15) 75%); }
+  .fs-dateline::before { content: ""; position: absolute; inset: 1.25rem; z-index: 2; border: 1px solid rgb(255 255 255 / .35); pointer-events: none; }
+  .fs-dateline .fs-in { padding-bottom: clamp(3.5rem, 8vh, 6rem); }
+}
+
+/* Conservation campaigns: the poster. Very large heavy type, one line marked in green. */
+.fs-poster h1 { font-family: var(--fs-body); font-weight: 900; letter-spacing: -.02em; line-height: .95; }
+.fs-poster h1 .fs-mark { display: inline; padding: 0 .12em; background: var(--fs-accent); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+@media (min-width: 701px) {
+  .fs-poster h1 { font-size: clamp(3.2rem, 6.2vw, 6.6rem); }
+  .fs-poster .fs-media::after { background: linear-gradient(90deg, rgb(8 35 18 / .9) 0%, rgb(8 35 18 / .55) 42%, rgb(8 35 18 / 0) 75%),
+    linear-gradient(to top, rgb(8 35 18 / .5), transparent 35%); }
+  .fs-poster .fs-copy { max-width: 68rem; }
+}
+
+/* Laudato Voices: the cover. A magazine cover's headline and cover lines over the photograph. */
+.fs-cover h1 { font-weight: 380; letter-spacing: -.015em; }
+.fs-lines { margin: 2rem 0 0; padding: 0; list-style: none; }
+.fs-lines li { border-top: 1px solid rgb(255 255 255 / .35); }
+.fs-lines a { display: block; padding: .85rem 0; color: #fff; text-decoration: none; line-height: 1.4; }
+.fs-lines a:hover span { text-decoration: underline; }
+.fs-lines strong { display: block; font-family: var(--fs-display); font-size: 1.3rem; font-weight: 500; }
+.fs-lines span { font-size: .95rem; color: rgb(255 255 255 / .88); }
+@media (min-width: 701px) {
+  .fs-cover h1 { font-size: clamp(3rem, 5.6vw, 5.4rem); line-height: 1; }
+  .fs-cover .fs-media::after { background: linear-gradient(90deg, rgb(21 19 47 / .88) 0%, rgb(21 19 47 / .45) 40%, rgb(21 19 47 / .15) 62%, rgb(21 19 47 / .8) 100%),
+    linear-gradient(to top, rgb(21 19 47 / .55), transparent 40%); }
+  .fs-lines { width: min(20rem, 28vw); margin: 0; flex: none; align-self: flex-end; }
+}
+
+/* The four drafts */
+html[data-direction="club-network"] .fs { --fs-top: 8.5rem; --fs-dark: #090440; --fs-accent: #0b7c1f; --fs-display: var(--serif); --fs-body: var(--sans); }
+html[data-direction="field-journal"] .fs { --fs-top: 7.8rem; --fs-dark: #1f2a1b; --fs-accent: #0b7c1f; --fs-display: var(--serif); --fs-body: var(--sans); }
+html[data-direction="campaigns"] .fs { --fs-top: 6.5rem; --fs-dark: #0e3b1e; --fs-accent: #0b7c1f; --fs-display: var(--font); --fs-body: var(--font); }
+html[data-direction="voices"] .fs { --fs-top: 7rem; --fs-dark: #15132f; --fs-accent: #0b7c1f; --fs-display: var(--serif); --fs-body: var(--sans); }
