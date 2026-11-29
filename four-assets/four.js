@@ -56,24 +56,7 @@
 
   // Films: buttons with data-video load YouTube only when the visitor asks.
   let closeOpenPlayer = null;
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && closeOpenPlayer) closeOpenPlayer();
-  });
-  for (const button of document.querySelectorAll('button[data-video]')) {
-    const id = button.dataset.video;
-    if (!/^[\w-]{11}$/.test(id)) continue;
-    button.addEventListener('click', () => {
-      closeOpenPlayer?.();
-      const stage = document.createElement('div');
-      const loading = document.createElement('p');
-      loading.className = 'video-loading';
-      loading.textContent = 'Loading the film from YouTube…';
-      const close = document.createElement('button');
-      const frame = document.createElement('iframe');
-      stage.className = 'video-stage';
-      close.type = 'button';
-      close.className = 'video-close';
-      close.textContent = 'Close video';
+  document.adContent = 'Close video';
       frame.title = (button.getAttribute('aria-label') || 'YouTube video').replace(/^Play\s+/, '');
       frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&controls=1&playsinline=1&fs=1`;
       frame.referrerPolicy = 'strict-origin-when-cross-origin';
