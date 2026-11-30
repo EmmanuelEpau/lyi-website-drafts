@@ -145,6 +145,12 @@
     if (image.complete && image.naturalWidth === 0 && image.getAttribute('src')) retryOrHide(image);
   }
 
+  // A missing magazine thumbnail should leave room for its title.
+  for (const image of document.querySelectorAll('.feat-toc img')) {
+    image.addEventListener('error', () => { image.hidden = true; });
+    if (image.complete && image.naturalWidth === 0) image.hidden = true;
+  }
+
   // Photo viewer: images inside [data-viewer] open larger in a dialog.
   const viewerScope = document.querySelectorAll('[data-viewer] figure img, [data-viewer] img.inline-source-photo');
   if (viewerScope.length) {
