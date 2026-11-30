@@ -27,6 +27,8 @@
     }
   }
 
+  if (requestedTopic === 'media' && !message.value) message.value = 'Press enquiry:\n\n';
+
   message.addEventListener('input', () => message.setCustomValidity(''));
   // If the visitor changes the message or topic after preparing a draft, the old draft
   // is withdrawn so the email app never opens with out-of-date text.

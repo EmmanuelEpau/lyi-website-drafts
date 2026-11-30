@@ -575,7 +575,6 @@ html[data-direction="voices"] .publication-lead { max-width:86rem; }
 .publication-record[data-opening="voices"] .publication-reading { text-align:center; }
 .issue-context { width:min(100%,var(--purpose-width)); margin:auto; padding-inline:var(--purpose-pad); }
 @media(min-width:761px) {
-  .publication-feature[data-opening="club-network"] { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; }
 }
 @media(max-width:760px) {
   .publication-catalogue[data-opening="club-network"] .pk-magazine { grid-template-columns:1fr; }
@@ -1084,3 +1083,85 @@ html[data-direction="voices"] .utility-title { max-width:74rem; }
 .partner-browse { padding-block:.65rem 1rem; }
 .partner-contact { width:min(100%,var(--purpose-width)); margin-inline:auto; padding-inline:var(--purpose-pad); padding-block:1rem; border-top:1px solid #a1aea4; }
 .partner-contact > :last-child { margin-bottom:0; }
+
+.history-mast,.history-milestones { width:min(100%,var(--purpose-width)); margin-inline:auto; padding-inline:var(--purpose-pad); }
+.history-mast { display:grid; align-items:center; gap:1.25rem 2.1rem; padding-block:1.35rem; }
+.history-mast h1 { margin:0 0 .65rem; }
+.history-mast-copy > a { display:inline-block; margin-top:.45rem; }
+.history-lead,.history-milestone-photo { min-width:0; margin:0; }
+.history-lead img,.history-milestone-photo img { display:block; width:100%; height:auto; }
+.history-lead img { aspect-ratio:3/2; object-fit:cover; object-position:var(--fx,50%) var(--fy,50%); }
+.history-lead figcaption,.history-milestone-photo figcaption { font-size:.87rem; line-height:1.5; margin:.4rem 0 0; }
+.history-milestones { padding-block:1.5rem 2rem; }
+.history-milestones ol { list-style:none; margin:0; padding:0 0 0 1rem; border-inline-start:2px solid #81968a; }
+.history-milestones li { display:grid; gap:.85rem 1.5rem; padding-block:1rem; border-bottom:1px solid #a5b1a9; }
+.history-date time { font-weight:700; }
+.history-date p { margin:.35rem 0 .45rem; }
+.history-milestone-photo { max-width:34rem; }
+.history-milestone-photo img { aspect-ratio:16/10; object-fit:cover; }
+.history-milestone-photo img[src*="magazine-thumbnails"] { object-fit:contain; background:#edf1ed; }
+.identity-history[data-opening="field-journal"] .history-mast { border-block:2px solid #64796b; }
+.identity-history[data-opening="club-network"] .history-mast { background:#e7eff6; }
+.identity-history[data-opening="campaigns"] .history-mast { background:#183d29; color:#fff; }
+.identity-history[data-opening="campaigns"] .history-mast :is(h1,a) { color:inherit; }
+.identity-history[data-opening="voices"] .history-mast { max-width:69rem; text-align:center; border-block:4px double #6b8073; }
+.identity-history[data-opening="voices"] .history-lead { width:min(100%,48rem); margin-inline:auto; }
+@media (min-width:761px) {
+  .identity-history:not([data-opening="voices"]) .history-mast { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  .identity-history[data-opening="club-network"] .history-lead { order:-1; }
+  .history-milestones li:has(figure) { grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); }
+}
+
+
+.publication-feature .feature-page-head { width:min(100%,var(--purpose-width)); display:grid; gap:1.35rem; align-items:center; }
+.feature-printed-pages { margin:0; min-width:0; }
+.feature-printed-pages > div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.35rem; }
+.feature-printed-pages picture { display:block; min-width:0; }
+.feature-printed-pages source { display:none; }
+.feature-printed-pages img { display:block; width:100%; height:auto; aspect-ratio:595/842; border:1px solid #aeb7af; }
+.feature-printed-pages figcaption,.poetry-issue-cover figcaption { margin-top:.55rem; font-size:.9rem; }
+.publication-poetry .publication-reading { display:grid; gap:1rem; align-items:center; }
+.poetry-issue-cover { margin:0; max-width:9rem; }
+.poetry-issue-cover img { display:block; width:100%; height:auto; }
+@media (min-width:761px) {
+  .publication-feature .feature-page-head { grid-template-columns:minmax(0,1fr) minmax(0,.86fr); }
+  .publication-feature[data-opening="club-network"] .feature-printed-pages { order:-1; }
+  html[data-direction="voices"] .publication-feature .feature-page-head { grid-template-columns:minmax(0,1fr) minmax(0,.8fr); max-width:71rem; }
+  .publication-poetry .publication-reading { grid-template-columns:10rem minmax(0,1fr); }
+  .poetry-issue-cover { order:-1; }
+}
+
+/* Partner profiles keep the activity, provenance and portrait in the same opening. */
+.partner-opening.profile .partner-illustrated {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start;
+  gap:clamp(1rem,4vw,3.5rem); text-align:start;
+}
+.partner-opening.profile .partner-intro { min-width:0; }
+.partner-opening.profile .partner-activity { margin-top:1.35rem; border-top:1px solid currentColor; padding-top:.8rem; }
+.partner-opening.profile .partner-activity h2 { margin:0 0 .35rem; font-size:1.3rem; }
+.partner-opening.profile .partner-activity p { margin:.25rem 0 .5rem; }
+.partner-opening.profile .partner-when { font-weight:650; }
+.partner-opening.profile .partner-photo { margin:0; }
+.partner-opening.profile .partner-photo img { width:100%; height:auto; display:block; }
+.partner-opening.profile .partner-photo img[src*="luweero-club-launch"] {
+  aspect-ratio:16/9; object-fit:cover; object-position:center bottom;
+}
+.partner-opening.profile .partner-photo figcaption { margin-top:.45rem; font-size:.88rem; }
+.partner-opening.profile[data-opening="club-network"] .partner-illustrated { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); }
+.partner-opening.profile[data-opening="club-network"] .partner-activity { background:#fff; padding:.8rem 1rem; }
+.partner-opening.profile[data-opening="campaigns"] .partner-illustrated { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); }
+.partner-opening.profile[data-opening="campaigns"] .partner-activity a { color:#fff; }
+.partner-opening.profile[data-opening="voices"] .partner-illustrated { grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); }
+.partner-opening.profile[data-opening="voices"] .partner-photo { grid-column:1; grid-row:1; }
+.partner-opening.profile[data-opening="voices"] .partner-intro { grid-column:2; grid-row:1; }
+@media(max-width:760px) {
+  .partner-opening.profile[data-opening] .partner-illustrated { grid-template-columns:minmax(0,1fr); }
+  .partner-opening.profile[data-opening="voices"] .partner-photo,
+  .partner-opening.profile[data-opening="voices"] .partner-intro { grid-column:auto; grid-row:auto; }
+}
+
+
+@media (min-width:900px) {
+  html[data-direction="field-journal"] .kind-poetry .prose article > h2 + p { grid-column:t; grid-row:2; padding-top:0; }
+  html[data-direction="field-journal"] .kind-poetry .prose article > pre { grid-row:3; }
+}
